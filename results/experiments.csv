@@ -1,0 +1,2 @@
+experiment_id,method,protocol,subset,split,pages,AR_macro_percent,runtime_errors,empty_predictions,negative_AR_pages,audit_passed,run_id
+B0-test-R,PP-OCRv6 medium original pipeline,B,R,test,1000,13.945796895930343,0,0,24,True,a164941873446922a046daf571e388f71e8795c9f2a42a891b7d714d4f6d985d

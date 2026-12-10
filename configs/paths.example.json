@@ -1,0 +1,6 @@
+{
+  "data_root": "/path/to/M5HisDoc",
+  "outputs_root": "outputs",
+  "saved_test_run": "outputs/test_R_1000_a16494187344",
+  "note": "Mẫu cho thành viên; truyền đường dẫn vào CLI hoặc DATA_ROOT_HINT của notebook."
+}

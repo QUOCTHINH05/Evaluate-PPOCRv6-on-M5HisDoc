@@ -1,0 +1,52 @@
+# Python and notebooks
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Personal configuration and credentials
+.env
+.env.*
+!.env.example
+/configs/paths.local.json
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dataset: commit IDs only
+/data/*
+!/data/README.md
+!/data/splits/
+/data/splits/*
+!/data/splits/*.txt
+M5HisDoc_regular/
+M5HisDoc_hard/
+
+# Generated artifacts, predictions and model weights
+/outputs/*
+!/outputs/README.md
+/runs/
+/artifacts/
+/checkpoints/
+/model_cache/
+.paddlex/
+.cache/
+**/03_predictions/
+**/visualizations/
+**/pages/
+**/page_text_comparison.jsonl
+*.zip
+*.tar
+*.tar.gz
+*.pdiparams
+*.pdmodel
+*.pdparams
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.log
