@@ -1,0 +1,4 @@
+method,source,AR_H,AR_R
+PP-OCRv6 baseline,Self-run,67.68,92.02
+Proposed method (contrast + best rotate),Self-run,67.09,91.92
+Ma et al.,M5HisDoc Table 4,90.83,92.10
