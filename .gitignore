@@ -35,7 +35,6 @@ M5HisDoc_hard/
 /model_cache/
 .paddlex/
 .cache/
-**/03_predictions/
 **/visualizations/
 **/pages/
 **/page_text_comparison.jsonl
