@@ -1,4 +1,4 @@
 method,source,AR_H,AR_R
-PP-OCRv6 baseline,Self-run,67.68,92.02
-Proposed method,Self-run,91.53,92.02
+PP-OCRv6 baseline,Self-run,63.34,79.48
+Proposed method,Self-run,86.12,87.04
 Ma et al.,M5HisDoc Table 4,90.83,92.10

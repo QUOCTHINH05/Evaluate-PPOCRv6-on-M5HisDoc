@@ -13,7 +13,7 @@
 | Course topic | Chinese OCR                                                                                                             |
 | Protocol     | Line crops from official M5HisDoc labels                                                                                |
 | Baseline     | Stock PP-OCRv6_medium_rec (recognition only on crops)                                                                   |
-| Proposed     | Same recognizer, but line crops are perspective-rectified from the label polygon instead of axis-aligned bounding boxes |
+| Proposed     | Line crops perspective-rectified from the label polygon, plus a PP-OCRv6_medium_rec checkpoint fine-tuned on full-train rectified crops (weights in `02_code/models/ft_ctc_final/`) |
 
 ## Environment
 
@@ -33,7 +33,7 @@ Recorded stack for this submission:
 
 ## Dataset path
 
-`m5hisdoc_root` in `02_code/configs/default.yaml` and `02_code/configs/subset.yaml` is set to `data/M5HisDoc`, relative to this submission folder. Place the extracted class M5HisDoc data there (the dataset itself is not included in the ZIP).
+`m5hisdoc_root` in `02_code/configs/default.yaml` is set to `data/M5HisDoc`, relative to this submission folder. Place the extracted class M5HisDoc data there (the dataset itself is not included in the ZIP).
 
 Expected layout (under `data/M5HisDoc/`):
 
@@ -50,7 +50,7 @@ data/M5HisDoc/
   split_test.txt
 ```
 
-This package’s scored run uses the **subset** test pages listed in `01_data/test_ids.txt` (same IDs for H and R).
+This package’s scored run uses the **full official test split** (1,000 pages listed in `01_data/test_ids.txt`, same IDs for H and R; 102,350 lines total).
 
 ## Reproduce predictions and AR
 
@@ -61,18 +61,18 @@ $py = "python"
 
 # Crop Protocol A lines, bounding-box mode for the baseline
 # (writes 01_data/crops and manifest_test.jsonl)
-& $py 02_code/scripts/crop_lines.py --config 02_code/configs/subset.yaml --split test --crop-mode bbox --project-root .
+& $py 02_code/scripts/crop_lines.py --config 02_code/configs/default.yaml --split test --crop-mode bbox --project-root .
 
 # Crop Protocol A lines, rectified mode for the proposed method
 # (writes 01_data/crops_quad and manifest_test_quad.jsonl)
-& $py 02_code/scripts/crop_lines.py --config 02_code/configs/subset.yaml --split test --crop-mode quad --project-root .
+& $py 02_code/scripts/crop_lines.py --config 02_code/configs/default.yaml --split test --crop-mode quad --project-root .
 
 # Baseline (stock recognizer on bounding-box crops)
-& $py 02_code/predict.py --config 02_code/configs/subset.yaml --method baseline `
+& $py 02_code/predict.py --config 02_code/configs/default.yaml --method baseline `
   --manifest 01_data/manifest_test.jsonl --out 03_predictions/ppocrv6_baseline.jsonl --project-root .
 
 # Proposed (stock recognizer on rectified crops)
-& $py 02_code/predict.py --config 02_code/configs/subset.yaml --method proposed `
+& $py 02_code/predict.py --config 02_code/configs/default.yaml --method proposed `
   --manifest 01_data/manifest_test_quad.jsonl --out 03_predictions/proposed_method.jsonl --project-root .
 
 # AR (shared scorer, each prediction file against its own manifest)
@@ -87,7 +87,7 @@ $py = "python"
 One-shot subset helper (quad crops for both methods + AR; note this helper's baseline is the rectified-crop stock run, not the bounding-box baseline in the table below):
 
 ```powershell
-& $py 02_code/scripts/run_subset_pipeline.py --config 02_code/configs/subset.yaml --method both
+& $py 02_code/scripts/run_subset_pipeline.py --config 02_code/configs/default.yaml --method both
 ```
 
 ## Prediction JSONL schema
@@ -98,12 +98,12 @@ One-shot subset helper (quad crops for both methods + AR; note this helper's bas
 
 Always emit a row even when `pred` is empty.
 
-## Results (subset self-run)
+## Results (full official test self-run)
 
 | Method                     | Source           | AR_H (%) | AR_R (%) |
 | -------------------------- | ---------------- | -------- | -------- |
-| PP-OCRv6 baseline          | Self-run         | 67.68    | 92.02    |
-| Proposed (rectified crops) | Self-run         | 91.53    | 92.02    |
+| PP-OCRv6 baseline (bounding-box crops) | Self-run | 63.34 | 79.48 |
+| Proposed (rectified crops + fine-tuned checkpoint) | Self-run | 86.12 | 87.04 |
 | Ma et al.                  | M5HisDoc Table 4 | 90.83    | 92.10    |
 
 See `report.pdf` for method details, fine-tune attempt notes, and error analysis.
