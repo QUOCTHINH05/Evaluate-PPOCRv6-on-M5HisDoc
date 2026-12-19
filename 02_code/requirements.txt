@@ -1,0 +1,5 @@
+# Python 3.11 / 3.12, CPU. For GPU replace paddlepaddle with its GPU wheel.
+paddlepaddle==3.2.2
+paddleocr==3.7.0
+paddlex[ocr-core]==3.7.2
+rapidfuzz==3.14.3

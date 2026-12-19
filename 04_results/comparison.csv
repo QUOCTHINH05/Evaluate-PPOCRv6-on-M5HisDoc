@@ -1,0 +1,4 @@
+method,source,split,n_pages,ar_percent,delta_pp
+PP-OCRv6 Medium gốc,Chưa chạy test,R-test,,,
+PP-OCRv6 Medium + thứ tự cột,Chưa chạy test,R-test,,,
+Zhang et al. (2026),"Bảng 1(a), kết quả công bố",R-test,1000,94.38,
