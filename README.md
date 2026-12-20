@@ -9,7 +9,15 @@
 | Đặng Nguyễn Thái Đạt | 23120227 |
 | Cù Văn Nhựt | 23120153 |
 
-**Kết quả chính**
+## V3.1 · Tinh chỉnh bộ nhận dạng
+
+[Notebook 05 trên Kaggle](02_code/notebooks/05_kaggle_v31.ipynb) chạy độc lập từ khâu tạo ảnh dòng đến huấn luyện, xuất mô hình và chấm validation toàn trang. V3.1 giữ từ điển gốc 18.708 ký tự, bộ phát hiện và thứ tự đọc V2. Mã này không chạy test.
+
+Trên Kaggle, chọn GPU T4, bật Internet và gắn M5HisDoc đã giải nén. Đặt `MODE = "full"` trong ô mã đầu rồi chọn **Run All** để chạy 3 epoch và chấm 1.000 trang. Tải `SN14_v31_full.zip` trong Output. Mặc định `pilot` chỉ dùng 30 trang train và chấm 5 trang.
+
+[Hướng dẫn, kết quả thử và cách tiếp tục khi bị ngắt](02_code/V31.md) · [Bảng thử 5 trang](04_results/v31_pilot/comparison.csv)
+
+## Kết quả chính của V2
 
 | Tập dữ liệu | Số trang | AR gốc | AR của V2 | Chênh lệch (điểm phần trăm) |
 |---|---:|---:|---:|---:|

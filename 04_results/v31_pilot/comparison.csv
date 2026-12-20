@@ -1,0 +1,4 @@
+﻿split,method,n_pages,ar_percent,delta_vs_v2_pp,better,equal,worse
+val,native,5,11.727408,-64.716968,0,0,5
+val,v2,5,76.444376,+0.000000,0,5,0
+val,v31,5,75.664035,-0.780341,2,0,3
