@@ -109,7 +109,7 @@ def comparison(rows, split):
     table = [
         {"method": "PP-OCRv6 Medium gốc", **info,
          "ar_percent": f"{baseline:.6f}", "delta_pp": ""},
-        {"method": "PP-OCRv6 Medium + thứ tự cột", **info,
+        {"method": "PP-OCRv6 Medium + thứ tự đọc", **info,
          "ar_percent": f"{proposed:.6f}", "delta_pp": f"{proposed - baseline:+.6f}"},
     ]
     if split == "test":

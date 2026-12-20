@@ -1,0 +1,72 @@
+{
+  "name": "SN14-R-aligned-graph-v2",
+  "selection": "First 800 official val pages only; 486 band settings then 36 column settings; maximize page-macro AR. Geometry only.",
+  "dev_ar": 70.900615823889,
+  "dev_ids_sha256": "a520e08ae5f47689d463b39d0a8a3d2c5f97d7ff18f51f57e399b859e900d65a",
+  "files_sha256_lf": {
+    "predict.py": "2ee50f1944eafe9fe29281cfa1f79069756fc81bc1d025a04f7a2e809cad50dc",
+    "evaluate_ar.py": "a75893b18c148a2cfa9145510eff86eeb824d79c47741dd14d7177652d503e6c",
+    "prepare_data.py": "566b754272bb0369af209ecc04446fd96d5ed3572f1987afdf5bf2293dbda1ea",
+    "reading_order.py": "beaefc23171ca2f5029724a370ff247de1870622b1af327df33caba8f7e5fcd9",
+    "layout_bands.py": "514f6f1d8e40781cd6829a3dd989d8ea6d9d1ac8d37ac8cf5ba9262a798aa954",
+    "layout_columns.py": "56100968ec4280368f56147d9a70f3091b0df5c875873082d5ce3045e7299ce4",
+    "check_freeze.py": "b07196b0ce1acc81d71ae78fac16cadf90882a97c97219a708d686228fa55cf7",
+    "configs/ppocrv6.json": "44cc079c73be1efd4c761b8e68f9eda4637c51a7d02176c013fd1c6476bd4620",
+    "configs/proposed.json": "833eb71b47b6282444e8f06961dbce86efe5bef889f132531f75aa251dec8efe",
+    "notebooks/kaggle_gpu_setup.py": "7828ce0300f0870903dc16363b9e2df34b0ea3bc8b1edc25d35a6ff98a893aa2"
+  },
+  "order": {
+    "algorithm": "aligned_graph",
+    "bands": {
+      "start_span": 1.0,
+      "min_aspect": 0.65,
+      "min_height": 16,
+      "min_spacing": 4,
+      "cross_penalty": 2.0,
+      "min_support": 3,
+      "min_extent": 0.3,
+      "anchor": 0.35
+    },
+    "columns": {
+      "column_tolerance": 0.55,
+      "max_y_overlap": 0.45
+    }
+  },
+  "rapidfuzz": "3.14.3",
+  "ocr": {
+    "text_detection_model_name": "PP-OCRv6_medium_det",
+    "text_recognition_model_name": "PP-OCRv6_medium_rec",
+    "use_doc_orientation_classify": false,
+    "use_doc_unwarping": false,
+    "use_textline_orientation": false,
+    "text_recognition_batch_size": 6,
+    "text_rec_score_thresh": 0.0,
+    "text_det_limit_side_len": 64,
+    "text_det_limit_type": "min",
+    "text_det_thresh": 0.3,
+    "text_det_box_thresh": 0.6,
+    "text_det_unclip_ratio": 1.5,
+    "device": "gpu:0"
+  },
+  "versions": {
+    "python": "3.13.16",
+    "paddleocr": "3.7.0",
+    "paddlex": "3.7.2",
+    "paddlepaddle-gpu": "3.2.2",
+    "numpy": "2.3.5",
+    "opencv-contrib-python": "4.10.0.84",
+    "Pillow": "12.1.0"
+  },
+  "checkpoints_sha256": {
+    "PP-OCRv6_medium_det": {
+      "inference.json": "0f1a7ec35da36173529c7a60238b7f7919e3831929c3f700ad90ad4896adecd5",
+      "inference.yml": "7298d5ead546584af2504d03355f881ac7a7bc0eb1e282d3e159277c1d0af871",
+      "inference.pdiparams": "85218d2e3d98f5a21c58b4220627be923a97aee5db3cc71f39536ab31ac53960"
+    },
+    "PP-OCRv6_medium_rec": {
+      "inference.json": "0b2e25e990bd072f1bf77d59d67d508bce6c4bd44af6624e0fb27d6da2cd00e8",
+      "inference.yml": "991b700facf5b50a7de193468207d5f4255b538dde0d312ae3b7c7a9b6873129",
+      "inference.pdiparams": "1b01c79a914587933f615569e75de54f2e638ebb5d3f3b3c1b38c24ede8c7319"
+    }
+  }
+}

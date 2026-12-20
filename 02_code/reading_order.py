@@ -4,6 +4,31 @@ from math import isfinite
 from statistics import median
 from typing import NamedTuple, Sequence
 
+from layout_bands import split_bands
+from layout_columns import order_columns
+
+
+def order_indices(polygons, *, algorithm="legacy", **options):
+    """Mỗi vùng xuất hiện đúng một lần. Chỉ dựa vào hình học của đầu ra OCR."""
+    if algorithm == "legacy":
+        return legacy_order(polygons, **options)
+    if algorithm != "aligned_graph":
+        raise ValueError(f"Thuật toán thứ tự đọc không hợp lệ: {algorithm}")
+    return aligned_graph(polygons, **options)
+
+
+def aligned_graph(polygons, *, bands, columns):
+    groups = split_bands(polygons, **bands)
+    if not groups:
+        return order_columns([], **columns)
+    result = []
+    for group in groups:
+        local = order_columns([polygons[i] for i in group], **columns)
+        result.extend(group[i] for i in local)
+    if sorted(result) != list(range(len(polygons))):
+        raise ValueError("Thứ tự đọc phải là hoán vị của tất cả vùng OCR")
+    return result
+
 
 class _Box(NamedTuple):
     index: int
@@ -13,7 +38,7 @@ class _Box(NamedTuple):
     height: float
 
 
-def order_indices(
+def legacy_order(
     polygons: Sequence[Sequence[Sequence[float]]],
     *,
     min_vertical_share: float = 0.55,
@@ -66,7 +91,7 @@ def order_indices(
             result = []
             for band in bands:
                 ids = sorted(b.index for b in band)
-                local = order_indices([polygons[i] for i in ids], min_vertical_share=min_vertical_share,
+                local = legacy_order([polygons[i] for i in ids], min_vertical_share=min_vertical_share,
                                       vertical_ratio=vertical_ratio, column_tolerance=column_tolerance)
                 result.extend(ids[i] for i in local)
             return result

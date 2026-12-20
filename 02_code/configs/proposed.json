@@ -1,6 +1,17 @@
 {
-  "min_vertical_share": 0.55,
-  "vertical_ratio": 1.5,
-  "column_tolerance": 0.55,
-  "band_gap_factor": 1.0
+  "algorithm": "aligned_graph",
+  "bands": {
+    "start_span": 1.0,
+    "min_aspect": 0.65,
+    "min_height": 16,
+    "min_spacing": 4,
+    "cross_penalty": 2.0,
+    "min_support": 3,
+    "min_extent": 0.3,
+    "anchor": 0.35
+  },
+  "columns": {
+    "column_tolerance": 0.55,
+    "max_y_overlap": 0.45
+  }
 }

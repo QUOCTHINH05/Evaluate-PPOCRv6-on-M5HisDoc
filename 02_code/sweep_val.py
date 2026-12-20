@@ -23,6 +23,7 @@ def variants():
         yield "columns", {"min_vertical_share": share, "vertical_ratio": 1.5,
                           "column_tolerance": tolerance}
     yield "bands", {**read_json(CONFIGS / "columns.json"), "band_gap_factor": 1.0}
+    yield "selected", read_json(CONFIGS / "proposed.json")
 
 
 def main():
