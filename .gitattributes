@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.csv text eol=crlf
+*.jsonl text eol=lf
+*.pdf binary
+*.zip binary
+
+# Notebook 04 lưu từng byte của mã nguồn V2, kể cả tệp có cả LF và CRLF.
+02_code/layout_bands.py -text whitespace=cr-at-eol
+02_code/notebooks/0[2-4]_*.ipynb text eol=crlf
