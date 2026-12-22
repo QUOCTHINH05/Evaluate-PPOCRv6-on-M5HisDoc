@@ -1,0 +1,80 @@
+{
+  "protocol": "B",
+  "split": "M5HisDoc-R/test",
+  "device": "gpu:0",
+  "verified_utc": "2026-12-22T09:20:58.436454+00:00",
+  "gpu": "index, name, memory.total [MiB], driver_version\n0, Tesla T4, 15360 MiB, 580.178.04\n1, Tesla T4, 15360 MiB, 580.178.04",
+  "versions": {
+    "python": "3.13.16",
+    "paddleocr": "3.7.0",
+    "paddlex": "3.7.2",
+    "paddlepaddle-gpu": "3.2.2",
+    "numpy": "2.3.5",
+    "opencv-contrib-python": "4.10.0.84",
+    "Pillow": "12.1.0",
+    "rapidfuzz": "3.14.3"
+  },
+  "input_sha256": "9aa4ac4afd5f8aa4f904bca4274401f8661a75252f5781dd6ede14778f33abab",
+  "ids_sha256": "9232b84bd4de3e011cc7257757230260fbea50c8cb460f3a39cfb1c9a2b2fe10",
+  "scores": {
+    "baseline": {
+      "method": "PP-OCRv6 gốc",
+      "pages": 1000,
+      "ar_percent": 8.114687933698836,
+      "empty": 1,
+      "s": 413687,
+      "d": 53204,
+      "i": 33046
+    },
+    "proposed": {
+      "method": "V2",
+      "pages": 1000,
+      "ar_percent": 70.34949055702751,
+      "empty": 1,
+      "s": 101414,
+      "d": 45649,
+      "i": 25491
+    },
+    "r2": {
+      "method": "V3.3 R2",
+      "pages": 1000,
+      "ar_percent": 79.07063349169967,
+      "empty": 1,
+      "s": 53665,
+      "d": 42329,
+      "i": 24486
+    }
+  },
+  "differences": {
+    "proposed_vs_baseline": {
+      "delta_pp": 62.23480262332868,
+      "better": 995,
+      "equal": 3,
+      "worse": 2
+    },
+    "r2_vs_proposed": {
+      "delta_pp": 8.721142934672148,
+      "better": 949,
+      "equal": 17,
+      "worse": 34
+    },
+    "r2_vs_baseline": {
+      "delta_pp": 70.95594555800083,
+      "better": 995,
+      "equal": 1,
+      "worse": 4
+    }
+  },
+  "run_id": "sn14-08-p6v2sbfr",
+  "source_sha256": "dcbe39e14b308713001167a83dc56f2483a65f774eb231a178ff67cd7317cbfb",
+  "prediction_started_utc": "2026-12-22T08:46:27.880985+00:00",
+  "prediction_finished_utc": "2026-12-22T09:19:57.940818+00:00",
+  "attempt": 1,
+  "cached_before_attempt": 0,
+  "last_attempt_seconds": 2010.041,
+  "predictions_sha256": {
+    "baseline": "79ce1bfa91022162c5efc1708576cf1225c06e5b1b6766dcb5befd3949df206e",
+    "proposed": "2c60d842d0fe4a96c3c65102a7916efbc56b156883330d0b9d6e3e353383fb79",
+    "r2": "1d98820606621a63205d684d30e312c89a0c1f4a22e8383538fb8b2658250413"
+  }
+}

@@ -1,0 +1,5 @@
+R-test | PP-OCRv6 Medium gốc | 8.114688% | Nhóm tự chạy
+R-test | V2 · PP-OCRv6 + thứ tự đọc | 70.349491% | Nhóm tự chạy
+R-test | V3.3 R2 · V2 + nhận dạng tinh chỉnh | 79.070633% | Nhóm tự chạy
+R-test | Zhang et al. (2026) | 94.38% | Bảng 1(a), kết quả công bố
+Đã đối chiếu đúng bảng tổng hợp và 1000 trang.

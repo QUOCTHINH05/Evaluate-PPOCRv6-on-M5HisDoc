@@ -15,14 +15,13 @@
     "device": "gpu:0"
   },
   "versions": {
-    "python": "3.12.3",
+    "python": "3.13.16",
     "paddleocr": "3.7.0",
     "paddlex": "3.7.2",
-    "paddlepaddle": "3.2.2",
     "paddlepaddle-gpu": "3.2.2",
-    "numpy": "2.3.4",
+    "numpy": "2.3.5",
     "opencv-contrib-python": "4.10.0.84",
-    "Pillow": "12.1.1"
+    "Pillow": "12.1.0"
   },
   "checkpoints_sha256": {
     "PP-OCRv6_medium_det": {

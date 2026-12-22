@@ -1,0 +1,40 @@
+[33mConnectivity check to the model hoster has been skipped because `PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK` is enabled.[0m
+[32mUsing official model (PP-OCRv6_medium_det), the model files will be automatically downloaded and saved in `/tmp/sn14-08-p6v2sbfr/.cache/paddlex/official_models/PP-OCRv6_medium_det`.[0m
+Connecting to https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_medium_det_infer.tar ...
+Downloading PP-OCRv6_medium_det_infer.tar ...
+
+[                                                  ] 0.01%
+[                                                  ] 0.22%
+[                                                  ] 1.14%
+[==                                                ] 5.24%
+[==========                                        ] 20.66%
+[====================                              ] 41.78%
+[=============================                     ] 59.33%
+[======================================            ] 77.33%
+[==============================================    ] 93.21%
+[==================================================] 100.00%
+Extracting PP-OCRv6_medium_det_infer.tar
+
+[                                                  ] 0.00%
+[==================================================] 100.00%
+[32mUsing official model (PP-OCRv6_medium_rec), the model files will be automatically downloaded and saved in `/tmp/sn14-08-p6v2sbfr/.cache/paddlex/official_models/PP-OCRv6_medium_rec`.[0m
+Connecting to https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_medium_rec_infer.tar ...
+Downloading PP-OCRv6_medium_rec_infer.tar ...
+
+[                                                  ] 0.01%
+[                                                  ] 0.13%
+[                                                  ] 0.58%
+[=                                                 ] 2.50%
+[=====                                             ] 10.58%
+[============                                      ] 25.74%
+[===================                               ] 39.00%
+[========================                          ] 49.25%
+[=================================                 ] 67.14%
+[=========================================         ] 83.16%
+[==============================================    ] 92.76%
+[==================================================] 100.00%
+Extracting PP-OCRv6_medium_rec_infer.tar
+
+[                                                  ] 0.00%
+[==================================================] 100.00%
+SN14 OK • SN14-R-aligned-graph-v2 • c96af30c4770e934

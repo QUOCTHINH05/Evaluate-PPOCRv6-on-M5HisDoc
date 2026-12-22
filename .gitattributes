@@ -1,6 +1,7 @@
 * text=auto eol=lf
 *.csv text eol=crlf
 *.jsonl text eol=lf
+04_results/kaggle/logs/*.log text eol=lf
 *.pdf binary
 *.zip binary
 *.pdiparams binary

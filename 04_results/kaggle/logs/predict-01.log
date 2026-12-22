@@ -1,0 +1,1190 @@
+[32mCreating model: ('PP-OCRv6_medium_det', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `/tmp/sn14-08-p6v2sbfr/.cache/paddlex/official_models/PP-OCRv6_medium_det`.[0m
+/tmp/sn14-paddle-jh81g9q1/lib/python3.13/site-packages/paddle/utils/cpp_extension/extension_utils.py:718: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+[32mCreating model: ('PP-OCRv6_medium_rec', None, None)[0m
+[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `/tmp/sn14-08-p6v2sbfr/.cache/paddlex/official_models/PP-OCRv6_medium_rec`.[0m
+[1/1000] image_2000 • 7.74 s
+[2/1000] image_2001 • 2.06 s
+[3/1000] image_2002 • 0.63 s
+[4/1000] image_2003 • 1.04 s
+[5/1000] image_2004 • 1.30 s
+[6/1000] image_2006 • 2.41 s
+[7/1000] image_2010 • 2.07 s
+[8/1000] image_2013 • 1.39 s
+[9/1000] image_2015 • 2.61 s
+[10/1000] image_2018 • 0.70 s
+[11/1000] image_2019 • 2.50 s
+[33mResized image size (4070x3234) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[12/1000] image_2022 • 2.24 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[13/1000] image_2023 • 2.87 s
+[14/1000] image_2024 • 0.96 s
+[15/1000] image_2025 • 1.65 s
+[16/1000] image_2028 • 0.95 s
+[17/1000] image_2030 • 2.26 s
+[33mResized image size (3217x4482) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[18/1000] image_2034 • 3.20 s
+[19/1000] image_2036 • 2.16 s
+[20/1000] image_2037 • 0.68 s
+[21/1000] image_2039 • 2.65 s
+[22/1000] image_2044 • 2.19 s
+[33mResized image size (3217x4482) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[23/1000] image_2045 • 3.21 s
+[24/1000] image_2046 • 0.99 s
+[25/1000] image_2047 • 1.15 s
+[33mResized image size (6000x3900) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[26/1000] image_2049 • 2.65 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[27/1000] image_2057 • 3.14 s
+[28/1000] image_2058 • 3.09 s
+[29/1000] image_2060 • 2.53 s
+[30/1000] image_2061 • 0.77 s
+[31/1000] image_2065 • 0.57 s
+[32/1000] image_2068 • 1.72 s
+[33/1000] image_2069 • 1.38 s
+[33mResized image size (6231x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[34/1000] image_2072 • 4.73 s
+[35/1000] image_2075 • 2.17 s
+[36/1000] image_2078 • 1.51 s
+[37/1000] image_2079 • 0.72 s
+[38/1000] image_2084 • 1.87 s
+[39/1000] image_2089 • 0.55 s
+[40/1000] image_2092 • 1.78 s
+[41/1000] image_2093 • 1.32 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[42/1000] image_2095 • 3.01 s
+[43/1000] image_2097 • 1.68 s
+[44/1000] image_2099 • 0.40 s
+[45/1000] image_2100 • 0.93 s
+[46/1000] image_2101 • 1.87 s
+[47/1000] image_2102 • 0.96 s
+[48/1000] image_2104 • 1.36 s
+[49/1000] image_2111 • 0.75 s
+[50/1000] image_2112 • 1.26 s
+[51/1000] image_2115 • 1.67 s
+[33mResized image size (3353x4578) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[52/1000] image_2116 • 3.58 s
+[53/1000] image_2117 • 1.96 s
+[54/1000] image_2119 • 1.29 s
+[55/1000] image_2120 • 0.86 s
+[56/1000] image_2121 • 0.81 s
+[57/1000] image_2123 • 1.62 s
+[58/1000] image_2124 • 0.65 s
+[59/1000] image_2126 • 0.51 s
+[60/1000] image_2127 • 0.63 s
+[61/1000] image_2131 • 1.47 s
+[62/1000] image_2132 • 0.92 s
+[63/1000] image_2133 • 0.40 s
+[64/1000] image_2137 • 1.09 s
+[65/1000] image_2138 • 2.60 s
+[66/1000] image_2139 • 2.83 s
+[67/1000] image_2140 • 1.55 s
+[68/1000] image_2141 • 1.30 s
+[69/1000] image_2142 • 1.96 s
+[70/1000] image_2143 • 2.00 s
+[71/1000] image_2146 • 2.10 s
+[72/1000] image_2147 • 3.06 s
+[73/1000] image_2149 • 1.94 s
+[74/1000] image_2151 • 1.98 s
+[75/1000] image_2153 • 2.80 s
+[76/1000] image_2156 • 1.01 s
+[77/1000] image_2157 • 3.60 s
+[78/1000] image_2159 • 2.91 s
+[79/1000] image_2161 • 2.65 s
+[80/1000] image_2162 • 0.95 s
+[81/1000] image_2167 • 1.13 s
+[82/1000] image_2170 • 3.20 s
+[83/1000] image_2173 • 3.94 s
+[84/1000] image_2177 • 1.54 s
+[85/1000] image_2178 • 1.99 s
+[33mResized image size (6172x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[86/1000] image_2183 • 3.93 s
+[87/1000] image_2184 • 1.94 s
+[88/1000] image_2185 • 0.98 s
+[89/1000] image_2187 • 0.87 s
+[90/1000] image_2188 • 1.46 s
+[91/1000] image_2189 • 0.84 s
+[33mResized image size (6195x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[92/1000] image_2190 • 4.60 s
+[93/1000] image_2195 • 0.77 s
+[94/1000] image_2198 • 0.77 s
+[95/1000] image_2199 • 2.18 s
+[96/1000] image_2203 • 1.87 s
+[97/1000] image_2207 • 3.93 s
+[98/1000] image_2210 • 1.27 s
+[99/1000] image_2211 • 1.97 s
+[100/1000] image_2212 • 2.72 s
+[101/1000] image_2213 • 0.88 s
+[102/1000] image_2215 • 1.47 s
+[103/1000] image_2220 • 0.74 s
+[104/1000] image_2221 • 1.89 s
+[105/1000] image_2222 • 1.96 s
+[106/1000] image_2223 • 2.46 s
+[107/1000] image_2224 • 1.98 s
+[108/1000] image_2225 • 0.79 s
+[109/1000] image_2226 • 1.96 s
+[110/1000] image_2228 • 0.90 s
+[111/1000] image_2229 • 1.96 s
+[112/1000] image_2231 • 0.80 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[113/1000] image_2232 • 2.87 s
+[114/1000] image_2235 • 1.83 s
+[115/1000] image_2238 • 0.57 s
+[33mResized image size (3217x4482) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[116/1000] image_2239 • 3.62 s
+[117/1000] image_2240 • 0.89 s
+[118/1000] image_2242 • 1.83 s
+[119/1000] image_2243 • 1.94 s
+[120/1000] image_2245 • 4.12 s
+[121/1000] image_2249 • 1.98 s
+[122/1000] image_2250 • 2.35 s
+[123/1000] image_2251 • 1.83 s
+[124/1000] image_2252 • 1.09 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[125/1000] image_2255 • 3.42 s
+[126/1000] image_2257 • 1.10 s
+[127/1000] image_2258 • 1.86 s
+[128/1000] image_2259 • 1.96 s
+[129/1000] image_2262 • 2.32 s
+[130/1000] image_2264 • 1.17 s
+[131/1000] image_2265 • 1.78 s
+[132/1000] image_2266 • 2.32 s
+[133/1000] image_2268 • 2.83 s
+[134/1000] image_2274 • 1.32 s
+[135/1000] image_2276 • 2.06 s
+[136/1000] image_2277 • 1.98 s
+[137/1000] image_2280 • 0.76 s
+[138/1000] image_2282 • 2.15 s
+[33mResized image size (3354x4578) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[139/1000] image_2283 • 3.63 s
+[140/1000] image_2284 • 1.91 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[141/1000] image_2286 • 3.30 s
+[33mResized image size (6294x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[142/1000] image_2287 • 4.08 s
+[143/1000] image_2288 • 1.04 s
+[33mResized image size (6242x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[144/1000] image_2289 • 3.20 s
+[145/1000] image_2294 • 1.98 s
+[146/1000] image_2295 • 4.63 s
+[147/1000] image_2296 • 1.07 s
+[148/1000] image_2297 • 2.04 s
+[149/1000] image_2300 • 0.92 s
+[150/1000] image_2302 • 0.74 s
+[151/1000] image_2307 • 1.05 s
+[33mResized image size (4938x4054) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[152/1000] image_2309 • 2.28 s
+[153/1000] image_2312 • 1.03 s
+[154/1000] image_2314 • 1.39 s
+[155/1000] image_2317 • 2.38 s
+[156/1000] image_2322 • 1.35 s
+[157/1000] image_2323 • 2.06 s
+[158/1000] image_2324 • 1.22 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[159/1000] image_2326 • 3.47 s
+[160/1000] image_2328 • 2.91 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[161/1000] image_2329 • 3.00 s
+[33mResized image size (3353x4578) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[162/1000] image_2331 • 3.59 s
+[163/1000] image_2332 • 1.53 s
+[33mResized image size (4672x3304) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[164/1000] image_2334 • 2.45 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[165/1000] image_2338 • 3.24 s
+[33mResized image size (3217x4482) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[166/1000] image_2340 • 3.48 s
+[167/1000] image_2342 • 1.48 s
+[168/1000] image_2346 • 0.89 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[169/1000] image_2350 • 2.55 s
+[170/1000] image_2351 • 0.88 s
+[171/1000] image_2353 • 1.23 s
+[172/1000] image_2354 • 1.37 s
+[173/1000] image_2355 • 1.08 s
+[174/1000] image_2357 • 1.84 s
+[33mResized image size (6316x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[175/1000] image_2359 • 3.94 s
+[176/1000] image_2362 • 2.33 s
+[177/1000] image_2367 • 1.51 s
+[178/1000] image_2371 • 1.45 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[179/1000] image_2372 • 3.11 s
+[180/1000] image_2374 • 0.62 s
+[181/1000] image_2375 • 2.42 s
+[182/1000] image_2376 • 1.16 s
+[183/1000] image_2377 • 1.41 s
+[184/1000] image_2378 • 1.18 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[185/1000] image_2379 • 3.19 s
+[186/1000] image_2380 • 0.86 s
+[187/1000] image_2384 • 0.87 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[188/1000] image_2385 • 3.26 s
+[189/1000] image_2386 • 1.18 s
+[190/1000] image_2389 • 3.84 s
+[191/1000] image_2390 • 2.06 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[192/1000] image_2392 • 3.15 s
+[193/1000] image_2395 • 1.17 s
+[194/1000] image_2402 • 2.35 s
+[33mResized image size (3217x4482) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[195/1000] image_2403 • 2.92 s
+[196/1000] image_2404 • 0.76 s
+[197/1000] image_2406 • 2.58 s
+[198/1000] image_2407 • 0.48 s
+[199/1000] image_2408 • 1.39 s
+[200/1000] image_2409 • 1.56 s
+[201/1000] image_2410 • 1.00 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[202/1000] image_2415 • 3.15 s
+[203/1000] image_2418 • 3.14 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[204/1000] image_2419 • 3.02 s
+[205/1000] image_2421 • 2.22 s
+[206/1000] image_2434 • 0.51 s
+[207/1000] image_2435 • 1.76 s
+[208/1000] image_2439 • 2.59 s
+[209/1000] image_2444 • 2.54 s
+[210/1000] image_2445 • 2.32 s
+[33mResized image size (5174x3592) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[211/1000] image_2448 • 2.99 s
+[212/1000] image_2450 • 1.04 s
+[213/1000] image_2452 • 1.45 s
+[214/1000] image_2453 • 1.85 s
+[215/1000] image_2456 • 0.50 s
+[216/1000] image_2459 • 2.37 s
+[217/1000] image_2460 • 1.81 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[218/1000] image_2462 • 3.43 s
+[33mResized image size (6000x3900) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[219/1000] image_2464 • 1.91 s
+[33mResized image size (6135x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[220/1000] image_2466 • 3.83 s
+[221/1000] image_2469 • 0.68 s
+[222/1000] image_2471 • 1.17 s
+[33mResized image size (4943x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[223/1000] image_2472 • 3.43 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[224/1000] image_2474 • 2.37 s
+[225/1000] image_2475 • 1.04 s
+[226/1000] image_2477 • 2.46 s
+[227/1000] image_2478 • 2.04 s
+[228/1000] image_2481 • 1.17 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[229/1000] image_2484 • 2.93 s
+[230/1000] image_2488 • 1.29 s
+[231/1000] image_2491 • 0.66 s
+[232/1000] image_2493 • 1.21 s
+[233/1000] image_2494 • 1.05 s
+[234/1000] image_2495 • 1.01 s
+[33mResized image size (4162x3577) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[235/1000] image_2497 • 2.84 s
+[236/1000] image_2498 • 1.01 s
+[237/1000] image_2499 • 1.95 s
+[238/1000] image_2504 • 0.94 s
+[239/1000] image_2506 • 1.74 s
+[240/1000] image_2508 • 0.58 s
+[33mResized image size (3353x4578) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[241/1000] image_2509 • 3.54 s
+[242/1000] image_2510 • 1.02 s
+[243/1000] image_2514 • 2.63 s
+[244/1000] image_2515 • 2.13 s
+[33mResized image size (5966x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[245/1000] image_2519 • 3.36 s
+[33mResized image size (6000x3900) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[246/1000] image_2520 • 2.91 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[247/1000] image_2521 • 2.91 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[248/1000] image_2523 • 3.41 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[249/1000] image_2525 • 3.39 s
+[250/1000] image_2528 • 1.75 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[251/1000] image_2530 • 2.97 s
+[252/1000] image_2531 • 0.76 s
+[253/1000] image_2532 • 2.24 s
+[254/1000] image_2533 • 1.05 s
+[255/1000] image_2534 • 0.88 s
+[256/1000] image_2535 • 2.54 s
+[257/1000] image_2536 • 1.36 s
+[258/1000] image_2539 • 0.75 s
+[259/1000] image_2540 • 2.51 s
+[260/1000] image_2546 • 2.19 s
+[261/1000] image_2547 • 2.01 s
+[262/1000] image_2548 • 1.47 s
+[263/1000] image_2549 • 2.39 s
+[264/1000] image_2550 • 0.93 s
+[265/1000] image_2551 • 0.90 s
+[266/1000] image_2552 • 2.40 s
+[267/1000] image_2553 • 2.77 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[268/1000] image_2554 • 3.35 s
+[269/1000] image_2555 • 1.18 s
+[270/1000] image_2556 • 1.13 s
+[33mResized image size (4018x2164) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[271/1000] image_2558 • 1.97 s
+[272/1000] image_2564 • 2.18 s
+[273/1000] image_2565 • 1.28 s
+[33mResized image size (6137x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[274/1000] image_2570 • 4.05 s
+[275/1000] image_2571 • 1.49 s
+[276/1000] image_2574 • 1.40 s
+[277/1000] image_2575 • 0.69 s
+[278/1000] image_2576 • 0.94 s
+[279/1000] image_2579 • 1.04 s
+[280/1000] image_2581 • 2.68 s
+[281/1000] image_2582 • 1.32 s
+[282/1000] image_2584 • 2.71 s
+[33mResized image size (6000x3900) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[283/1000] image_2586 • 2.03 s
+[284/1000] image_2587 • 1.33 s
+[285/1000] image_2590 • 1.95 s
+[286/1000] image_2591 • 0.97 s
+[287/1000] image_2592 • 0.87 s
+[288/1000] image_2594 • 0.91 s
+[289/1000] image_2595 • 2.62 s
+[290/1000] image_2596 • 2.74 s
+[291/1000] image_2597 • 0.93 s
+[292/1000] image_2598 • 2.70 s
+[293/1000] image_2599 • 1.17 s
+[294/1000] image_2600 • 1.26 s
+[295/1000] image_2601 • 2.15 s
+[296/1000] image_2602 • 1.69 s
+[297/1000] image_2604 • 0.87 s
+[298/1000] image_2605 • 4.76 s
+[299/1000] image_2608 • 1.21 s
+[300/1000] image_2609 • 1.01 s
+[301/1000] image_2610 • 1.76 s
+[33mResized image size (4072x2712) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[302/1000] image_2611 • 2.44 s
+[303/1000] image_2614 • 0.87 s
+[304/1000] image_2615 • 0.88 s
+[305/1000] image_2616 • 1.83 s
+[306/1000] image_2617 • 0.96 s
+[307/1000] image_2618 • 2.15 s
+[308/1000] image_2622 • 2.44 s
+[309/1000] image_2623 • 1.30 s
+[310/1000] image_2627 • 0.50 s
+[311/1000] image_2631 • 1.52 s
+[312/1000] image_2635 • 1.81 s
+[313/1000] image_2637 • 1.26 s
+[33mResized image size (6000x3900) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[314/1000] image_2638 • 2.45 s
+[315/1000] image_2639 • 0.98 s
+[316/1000] image_2641 • 0.53 s
+[33mResized image size (5183x3450) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[317/1000] image_2643 • 1.83 s
+[33mResized image size (6089x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[318/1000] image_2644 • 3.94 s
+[319/1000] image_2647 • 0.66 s
+[320/1000] image_2648 • 0.82 s
+[321/1000] image_2649 • 0.40 s
+[322/1000] image_2650 • 1.54 s
+[323/1000] image_2652 • 0.85 s
+[324/1000] image_2654 • 1.11 s
+[325/1000] image_2659 • 2.69 s
+[33mResized image size (6240x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[326/1000] image_2662 • 3.22 s
+[327/1000] image_2664 • 2.88 s
+[328/1000] image_2670 • 0.86 s
+[329/1000] image_2671 • 2.39 s
+[330/1000] image_2672 • 1.01 s
+[33mResized image size (4420x3413) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[331/1000] image_2673 • 4.08 s
+[332/1000] image_2675 • 1.69 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[333/1000] image_2680 • 3.13 s
+[334/1000] image_2681 • 0.96 s
+[335/1000] image_2682 • 1.08 s
+[336/1000] image_2686 • 1.68 s
+[337/1000] image_2687 • 0.78 s
+[338/1000] image_2689 • 0.76 s
+[339/1000] image_2690 • 2.18 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[340/1000] image_2691 • 2.93 s
+[341/1000] image_2693 • 1.36 s
+[342/1000] image_2694 • 1.07 s
+[343/1000] image_2695 • 1.85 s
+[344/1000] image_2697 • 2.69 s
+[345/1000] image_2699 • 0.79 s
+[346/1000] image_2704 • 0.92 s
+[347/1000] image_2705 • 0.89 s
+[348/1000] image_2706 • 2.01 s
+[349/1000] image_2707 • 3.14 s
+[350/1000] image_2709 • 1.08 s
+[351/1000] image_2710 • 1.41 s
+[352/1000] image_2711 • 2.88 s
+[353/1000] image_2714 • 1.52 s
+[354/1000] image_2716 • 1.07 s
+[355/1000] image_2717 • 0.85 s
+[356/1000] image_2718 • 2.90 s
+[357/1000] image_2720 • 1.47 s
+[33mResized image size (6113x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[358/1000] image_2723 • 4.22 s
+[359/1000] image_2724 • 1.76 s
+[360/1000] image_2727 • 4.47 s
+[361/1000] image_2729 • 0.74 s
+[362/1000] image_2730 • 1.19 s
+[363/1000] image_2732 • 0.86 s
+[364/1000] image_2733 • 2.14 s
+[365/1000] image_2734 • 1.97 s
+[366/1000] image_2735 • 1.06 s
+[367/1000] image_2736 • 1.54 s
+[368/1000] image_2737 • 1.57 s
+[369/1000] image_2739 • 1.63 s
+[370/1000] image_2740 • 1.16 s
+[371/1000] image_2745 • 0.48 s
+[372/1000] image_2748 • 2.13 s
+[373/1000] image_2750 • 1.12 s
+[374/1000] image_2752 • 1.53 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[375/1000] image_2753 • 3.11 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[376/1000] image_2755 • 3.11 s
+[377/1000] image_2758 • 1.01 s
+[378/1000] image_2759 • 2.87 s
+[33mResized image size (6289x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[379/1000] image_2761 • 4.11 s
+[380/1000] image_2766 • 1.19 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[381/1000] image_2767 • 3.15 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[382/1000] image_2770 • 3.15 s
+[33mResized image size (4072x2712) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[383/1000] image_2771 • 2.31 s
+[384/1000] image_2772 • 1.29 s
+[385/1000] image_2779 • 1.63 s
+[386/1000] image_2780 • 3.39 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[387/1000] image_2781 • 3.12 s
+[33mResized image size (3217x4482) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[388/1000] image_2782 • 2.91 s
+[389/1000] image_2785 • 1.33 s
+[390/1000] image_2786 • 0.78 s
+[391/1000] image_2787 • 0.86 s
+[392/1000] image_2791 • 1.62 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[393/1000] image_2792 • 3.26 s
+[394/1000] image_2793 • 1.18 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[395/1000] image_2794 • 3.42 s
+[396/1000] image_2796 • 1.83 s
+[397/1000] image_2798 • 2.16 s
+[398/1000] image_2799 • 0.77 s
+[399/1000] image_2800 • 1.36 s
+[400/1000] image_2802 • 2.61 s
+[401/1000] image_2803 • 2.50 s
+[402/1000] image_2804 • 2.45 s
+[403/1000] image_2807 • 1.49 s
+[404/1000] image_2808 • 1.35 s
+[405/1000] image_2810 • 2.72 s
+[406/1000] image_2811 • 0.98 s
+[407/1000] image_2812 • 1.95 s
+[408/1000] image_2813 • 1.87 s
+[409/1000] image_2815 • 1.17 s
+[410/1000] image_2819 • 1.63 s
+[411/1000] image_2821 • 2.51 s
+[412/1000] image_2823 • 2.28 s
+[413/1000] image_2824 • 1.18 s
+[414/1000] image_2825 • 1.05 s
+[415/1000] image_2828 • 0.12 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[416/1000] image_2832 • 3.20 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[417/1000] image_2834 • 2.73 s
+[33mResized image size (6136x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[418/1000] image_2837 • 3.48 s
+[419/1000] image_2838 • 1.75 s
+[420/1000] image_2841 • 0.81 s
+[421/1000] image_2842 • 0.96 s
+[33mResized image size (3217x4482) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[422/1000] image_2848 • 3.51 s
+[423/1000] image_2850 • 0.98 s
+[424/1000] image_2852 • 1.04 s
+[425/1000] image_2853 • 1.63 s
+[33mResized image size (6029x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[426/1000] image_2854 • 3.44 s
+[427/1000] image_2855 • 3.00 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[428/1000] image_2857 • 3.11 s
+[429/1000] image_2858 • 2.44 s
+[430/1000] image_2862 • 1.37 s
+[431/1000] image_2866 • 1.36 s
+[432/1000] image_2867 • 1.91 s
+[433/1000] image_2872 • 2.85 s
+[434/1000] image_2876 • 0.75 s
+[435/1000] image_2878 • 1.06 s
+[436/1000] image_2880 • 2.04 s
+[437/1000] image_2884 • 2.51 s
+[438/1000] image_2885 • 0.98 s
+[439/1000] image_2886 • 1.50 s
+[440/1000] image_2891 • 0.80 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[441/1000] image_2898 • 2.84 s
+[33mResized image size (4233x3476) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[442/1000] image_2899 • 2.67 s
+[443/1000] image_2903 • 1.04 s
+[444/1000] image_2907 • 1.84 s
+[445/1000] image_2910 • 0.76 s
+[446/1000] image_2914 • 0.73 s
+[447/1000] image_2915 • 3.07 s
+[448/1000] image_2916 • 0.85 s
+[449/1000] image_2917 • 2.60 s
+[450/1000] image_2920 • 0.74 s
+[451/1000] image_2923 • 3.29 s
+[452/1000] image_2925 • 2.43 s
+[453/1000] image_2927 • 1.59 s
+[454/1000] image_2929 • 1.86 s
+[455/1000] image_2933 • 1.44 s
+[456/1000] image_2937 • 1.90 s
+[457/1000] image_2938 • 1.14 s
+[458/1000] image_2939 • 1.90 s
+[459/1000] image_2942 • 1.08 s
+[460/1000] image_2943 • 1.03 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[461/1000] image_2944 • 3.45 s
+[462/1000] image_2945 • 0.98 s
+[463/1000] image_2946 • 1.73 s
+[464/1000] image_2948 • 2.22 s
+[465/1000] image_2950 • 1.58 s
+[466/1000] image_2951 • 1.42 s
+[33mResized image size (4072x2712) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[467/1000] image_2953 • 2.02 s
+[468/1000] image_2954 • 1.21 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[469/1000] image_2955 • 3.25 s
+[470/1000] image_2956 • 1.11 s
+[471/1000] image_2957 • 1.79 s
+[472/1000] image_2958 • 2.44 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[473/1000] image_2959 • 3.29 s
+[474/1000] image_2961 • 2.89 s
+[475/1000] image_2965 • 1.44 s
+[476/1000] image_2966 • 0.88 s
+[477/1000] image_2967 • 2.95 s
+[478/1000] image_2968 • 2.43 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[479/1000] image_2974 • 3.94 s
+[480/1000] image_2976 • 2.06 s
+[481/1000] image_2977 • 2.05 s
+[482/1000] image_2978 • 0.72 s
+[483/1000] image_2982 • 0.69 s
+[484/1000] image_2984 • 2.61 s
+[33mResized image size (4170x3055) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[485/1000] image_2985 • 3.58 s
+[486/1000] image_2986 • 1.49 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[487/1000] image_2989 • 3.24 s
+[488/1000] image_2991 • 2.64 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[489/1000] image_2997 • 3.93 s
+[490/1000] image_2999 • 3.26 s
+[491/1000] image_3000 • 0.78 s
+[492/1000] image_3002 • 0.73 s
+[493/1000] image_3005 • 1.25 s
+[494/1000] image_3006 • 2.48 s
+[495/1000] image_3007 • 1.91 s
+[496/1000] image_3008 • 1.27 s
+[497/1000] image_3010 • 0.58 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[498/1000] image_3011 • 3.14 s
+[499/1000] image_3012 • 1.59 s
+[500/1000] image_3014 • 1.58 s
+[501/1000] image_3019 • 2.05 s
+[502/1000] image_3023 • 0.65 s
+[503/1000] image_3024 • 0.84 s
+[504/1000] image_3026 • 0.60 s
+[505/1000] image_3028 • 2.34 s
+[506/1000] image_3030 • 1.25 s
+[507/1000] image_3031 • 2.56 s
+[508/1000] image_3032 • 0.71 s
+[509/1000] image_3033 • 1.56 s
+[510/1000] image_3034 • 1.43 s
+[511/1000] image_3035 • 2.18 s
+[512/1000] image_3036 • 2.04 s
+[33mResized image size (3217x4482) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[513/1000] image_3039 • 3.49 s
+[514/1000] image_3040 • 2.38 s
+[515/1000] image_3041 • 0.79 s
+[516/1000] image_3042 • 1.21 s
+[33mResized image size (6088x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[517/1000] image_3043 • 3.42 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[518/1000] image_3047 • 3.62 s
+[519/1000] image_3048 • 2.53 s
+[520/1000] image_3049 • 1.86 s
+[521/1000] image_3050 • 0.52 s
+[522/1000] image_3052 • 2.22 s
+[523/1000] image_3055 • 2.36 s
+[524/1000] image_3058 • 1.16 s
+[525/1000] image_3060 • 2.26 s
+[526/1000] image_3064 • 0.75 s
+[527/1000] image_3066 • 2.37 s
+[528/1000] image_3067 • 0.90 s
+[33mResized image size (6162x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[529/1000] image_3068 • 4.09 s
+[530/1000] image_3070 • 1.31 s
+[531/1000] image_3071 • 1.46 s
+[532/1000] image_3072 • 2.02 s
+[533/1000] image_3075 • 0.76 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[534/1000] image_3077 • 3.38 s
+[535/1000] image_3079 • 0.85 s
+[536/1000] image_3080 • 1.35 s
+[537/1000] image_3085 • 0.74 s
+[538/1000] image_3086 • 0.99 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[539/1000] image_3087 • 3.47 s
+[540/1000] image_3088 • 0.80 s
+[541/1000] image_3090 • 1.49 s
+[542/1000] image_3091 • 2.79 s
+[543/1000] image_3092 • 1.13 s
+[544/1000] image_3098 • 1.93 s
+[545/1000] image_3099 • 0.68 s
+[546/1000] image_3101 • 1.02 s
+[33mResized image size (6000x3900) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[547/1000] image_3103 • 2.00 s
+[548/1000] image_3105 • 1.81 s
+[549/1000] image_3107 • 1.87 s
+[33mResized image size (4365x3645) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[550/1000] image_3111 • 4.19 s
+[551/1000] image_3112 • 2.82 s
+[552/1000] image_3113 • 1.46 s
+[553/1000] image_3115 • 1.39 s
+[554/1000] image_3118 • 0.79 s
+[33mResized image size (4012x3400) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[555/1000] image_3119 • 2.96 s
+[556/1000] image_3124 • 1.23 s
+[557/1000] image_3126 • 1.24 s
+[558/1000] image_3127 • 0.74 s
+[559/1000] image_3129 • 1.39 s
+[560/1000] image_3131 • 2.09 s
+[561/1000] image_3132 • 0.90 s
+[562/1000] image_3134 • 2.23 s
+[563/1000] image_3136 • 1.04 s
+[564/1000] image_3144 • 2.64 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[565/1000] image_3145 • 3.47 s
+[566/1000] image_3148 • 1.72 s
+[567/1000] image_3150 • 0.82 s
+[568/1000] image_3151 • 3.70 s
+[569/1000] image_3154 • 0.74 s
+[570/1000] image_3157 • 1.95 s
+[571/1000] image_3160 • 1.71 s
+[572/1000] image_3163 • 1.62 s
+[573/1000] image_3164 • 2.18 s
+[574/1000] image_3169 • 0.88 s
+[575/1000] image_3171 • 1.43 s
+[33mResized image size (6166x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[576/1000] image_3172 • 3.47 s
+[577/1000] image_3173 • 1.85 s
+[578/1000] image_3174 • 0.85 s
+[579/1000] image_3177 • 1.76 s
+[580/1000] image_3178 • 2.52 s
+[581/1000] image_3179 • 0.52 s
+[582/1000] image_3181 • 2.56 s
+[583/1000] image_3183 • 2.58 s
+[584/1000] image_3186 • 1.63 s
+[585/1000] image_3187 • 2.68 s
+[586/1000] image_3188 • 1.11 s
+[33mResized image size (5952x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[587/1000] image_3189 • 3.41 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[588/1000] image_3190 • 3.15 s
+[589/1000] image_3191 • 1.09 s
+[590/1000] image_3196 • 0.46 s
+[591/1000] image_3197 • 1.37 s
+[592/1000] image_3200 • 2.96 s
+[593/1000] image_3202 • 1.56 s
+[33mResized image size (4043x2170) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[594/1000] image_3203 • 1.99 s
+[33mResized image size (6000x3900) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[595/1000] image_3205 • 2.32 s
+[596/1000] image_3206 • 1.26 s
+[597/1000] image_3208 • 1.01 s
+[598/1000] image_3209 • 1.90 s
+[599/1000] image_3213 • 1.01 s
+[600/1000] image_3214 • 0.90 s
+[601/1000] image_3216 • 1.08 s
+[602/1000] image_3217 • 1.13 s
+[603/1000] image_3218 • 1.19 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[604/1000] image_3219 • 3.50 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[605/1000] image_3220 • 3.15 s
+[606/1000] image_3222 • 3.84 s
+[607/1000] image_3225 • 2.86 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[608/1000] image_3227 • 2.61 s
+[609/1000] image_3229 • 1.55 s
+[610/1000] image_3233 • 0.73 s
+[33mResized image size (6000x3900) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[611/1000] image_3235 • 2.70 s
+[612/1000] image_3238 • 1.60 s
+[613/1000] image_3239 • 0.93 s
+[614/1000] image_3242 • 0.78 s
+[615/1000] image_3243 • 2.72 s
+[616/1000] image_3245 • 0.69 s
+[617/1000] image_3246 • 0.97 s
+[618/1000] image_3247 • 0.96 s
+[619/1000] image_3249 • 0.92 s
+[620/1000] image_3251 • 0.86 s
+[621/1000] image_3252 • 1.61 s
+[622/1000] image_3253 • 0.81 s
+[623/1000] image_3254 • 1.25 s
+[33mResized image size (6131x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[624/1000] image_3255 • 4.32 s
+[625/1000] image_3256 • 1.28 s
+[626/1000] image_3258 • 1.65 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[627/1000] image_3262 • 3.09 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[628/1000] image_3263 • 2.95 s
+[629/1000] image_3264 • 1.29 s
+[630/1000] image_3265 • 1.55 s
+[631/1000] image_3267 • 0.86 s
+[632/1000] image_3268 • 2.70 s
+[633/1000] image_3270 • 1.13 s
+[634/1000] image_3271 • 3.25 s
+[635/1000] image_3272 • 2.65 s
+[636/1000] image_3273 • 2.00 s
+[637/1000] image_3275 • 0.56 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[638/1000] image_3277 • 3.17 s
+[639/1000] image_3280 • 3.51 s
+[640/1000] image_3281 • 2.68 s
+[641/1000] image_3282 • 3.07 s
+[642/1000] image_3285 • 2.21 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[643/1000] image_3286 • 3.15 s
+[644/1000] image_3288 • 2.56 s
+[645/1000] image_3291 • 1.05 s
+[646/1000] image_3292 • 1.25 s
+[647/1000] image_3297 • 2.56 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[648/1000] image_3300 • 3.06 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[649/1000] image_3305 • 2.52 s
+[650/1000] image_3306 • 0.83 s
+[651/1000] image_3307 • 1.90 s
+[652/1000] image_3308 • 2.03 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[653/1000] image_3311 • 3.44 s
+[654/1000] image_3312 • 1.66 s
+[655/1000] image_3313 • 1.23 s
+[656/1000] image_3321 • 1.01 s
+[657/1000] image_3324 • 3.39 s
+[33mResized image size (6000x3900) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[658/1000] image_3326 • 3.19 s
+[659/1000] image_3328 • 0.98 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[660/1000] image_3331 • 3.05 s
+[661/1000] image_3332 • 2.14 s
+[662/1000] image_3333 • 0.91 s
+[663/1000] image_3335 • 0.97 s
+[664/1000] image_3343 • 2.38 s
+[665/1000] image_3344 • 0.78 s
+[33mResized image size (4605x3633) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[666/1000] image_3345 • 1.96 s
+[667/1000] image_3348 • 1.04 s
+[668/1000] image_3350 • 2.72 s
+[669/1000] image_3351 • 2.63 s
+[670/1000] image_3355 • 0.78 s
+[671/1000] image_3357 • 2.73 s
+[672/1000] image_3360 • 0.82 s
+[673/1000] image_3361 • 3.08 s
+[33mResized image size (5600x3779) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[674/1000] image_3362 • 2.15 s
+[675/1000] image_3363 • 2.16 s
+[676/1000] image_3366 • 3.93 s
+[677/1000] image_3368 • 2.28 s
+[678/1000] image_3369 • 0.82 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[679/1000] image_3370 • 3.16 s
+[680/1000] image_3371 • 1.57 s
+[681/1000] image_3372 • 1.87 s
+[682/1000] image_3373 • 1.02 s
+[683/1000] image_3374 • 1.48 s
+[684/1000] image_3375 • 2.86 s
+[685/1000] image_3377 • 0.83 s
+[686/1000] image_3378 • 2.51 s
+[687/1000] image_3379 • 2.74 s
+[688/1000] image_3380 • 1.89 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[689/1000] image_3381 • 2.97 s
+[33mResized image size (3132x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[690/1000] image_3382 • 3.19 s
+[33mResized image size (6307x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[691/1000] image_3383 • 3.80 s
+[692/1000] image_3384 • 2.67 s
+[693/1000] image_3385 • 1.49 s
+[694/1000] image_3386 • 1.75 s
+[695/1000] image_3387 • 0.64 s
+[696/1000] image_3389 • 1.19 s
+[697/1000] image_3391 • 2.84 s
+[698/1000] image_3392 • 1.83 s
+[699/1000] image_3393 • 1.22 s
+[33mResized image size (6000x3900) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[700/1000] image_3396 • 2.70 s
+[701/1000] image_3397 • 1.35 s
+[702/1000] image_3401 • 2.81 s
+[703/1000] image_3403 • 2.21 s
+[33mResized image size (5795x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[704/1000] image_3404 • 3.13 s
+[705/1000] image_3406 • 1.51 s
+[706/1000] image_3412 • 0.88 s
+[707/1000] image_3418 • 1.56 s
+[708/1000] image_3419 • 2.43 s
+[709/1000] image_3420 • 0.67 s
+[710/1000] image_3421 • 0.73 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[711/1000] image_3422 • 2.92 s
+[712/1000] image_3424 • 1.60 s
+[33mResized image size (3217x4482) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[713/1000] image_3425 • 3.57 s
+[714/1000] image_3433 • 0.93 s
+[715/1000] image_3435 • 1.76 s
+[716/1000] image_3441 • 2.61 s
+[33mResized image size (6000x3900) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[717/1000] image_3442 • 2.68 s
+[33mResized image size (4034x2160) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[718/1000] image_3446 • 1.90 s
+[719/1000] image_3447 • 0.78 s
+[720/1000] image_3448 • 0.71 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[721/1000] image_3451 • 3.07 s
+[722/1000] image_3452 • 0.75 s
+[723/1000] image_3454 • 3.13 s
+[724/1000] image_3455 • 1.84 s
+[725/1000] image_3458 • 2.92 s
+[33mResized image size (4918x4084) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[726/1000] image_3460 • 3.67 s
+[727/1000] image_3462 • 1.97 s
+[728/1000] image_3463 • 1.95 s
+[729/1000] image_3464 • 0.87 s
+[730/1000] image_3465 • 0.70 s
+[731/1000] image_3466 • 0.97 s
+[732/1000] image_3467 • 0.82 s
+[733/1000] image_3468 • 1.34 s
+[734/1000] image_3473 • 2.19 s
+[735/1000] image_3475 • 1.87 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[736/1000] image_3476 • 2.94 s
+[737/1000] image_3477 • 1.61 s
+[738/1000] image_3478 • 2.91 s
+[739/1000] image_3480 • 2.50 s
+[740/1000] image_3481 • 1.53 s
+[741/1000] image_3482 • 1.29 s
+[742/1000] image_3484 • 2.54 s
+[743/1000] image_3485 • 1.23 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[744/1000] image_3486 • 3.09 s
+[745/1000] image_3488 • 1.71 s
+[33mResized image size (4440x3644) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[746/1000] image_3489 • 3.30 s
+[747/1000] image_3491 • 0.58 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[748/1000] image_3492 • 3.45 s
+[749/1000] image_3493 • 1.02 s
+[750/1000] image_3494 • 0.59 s
+[751/1000] image_3497 • 1.38 s
+[752/1000] image_3500 • 1.69 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[753/1000] image_3509 • 2.91 s
+[754/1000] image_3510 • 1.93 s
+[755/1000] image_3511 • 1.82 s
+[756/1000] image_3513 • 1.56 s
+[757/1000] image_3519 • 1.60 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[758/1000] image_3520 • 3.63 s
+[759/1000] image_3523 • 3.29 s
+[760/1000] image_3526 • 1.26 s
+[761/1000] image_3528 • 1.06 s
+[762/1000] image_3530 • 2.63 s
+[763/1000] image_3531 • 0.97 s
+[764/1000] image_3532 • 2.14 s
+[765/1000] image_3536 • 3.43 s
+[33mResized image size (3217x4482) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[766/1000] image_3537 • 3.25 s
+[767/1000] image_3539 • 3.18 s
+[768/1000] image_3541 • 1.88 s
+[769/1000] image_3542 • 0.73 s
+[770/1000] image_3543 • 2.56 s
+[771/1000] image_3547 • 1.99 s
+[772/1000] image_3548 • 1.09 s
+[773/1000] image_3549 • 3.95 s
+[774/1000] image_3554 • 0.85 s
+[775/1000] image_3556 • 2.33 s
+[776/1000] image_3557 • 2.88 s
+[777/1000] image_3558 • 1.89 s
+[778/1000] image_3561 • 1.22 s
+[33mResized image size (6130x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[779/1000] image_3564 • 3.79 s
+[780/1000] image_3565 • 1.94 s
+[781/1000] image_3566 • 1.08 s
+[33mResized image size (5904x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[782/1000] image_3567 • 3.45 s
+[783/1000] image_3571 • 0.66 s
+[784/1000] image_3572 • 0.49 s
+[785/1000] image_3574 • 2.56 s
+[33mResized image size (4059x2148) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[786/1000] image_3577 • 2.02 s
+[787/1000] image_3582 • 1.74 s
+[788/1000] image_3583 • 1.51 s
+[789/1000] image_3585 • 0.87 s
+[790/1000] image_3587 • 0.84 s
+[791/1000] image_3589 • 2.28 s
+[33mResized image size (5934x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[792/1000] image_3590 • 3.14 s
+[793/1000] image_3591 • 0.77 s
+[794/1000] image_3594 • 1.82 s
+[795/1000] image_3596 • 1.43 s
+[796/1000] image_3597 • 1.99 s
+[797/1000] image_3598 • 1.02 s
+[798/1000] image_3603 • 1.99 s
+[799/1000] image_3604 • 1.97 s
+[800/1000] image_3605 • 1.51 s
+[801/1000] image_3607 • 1.33 s
+[802/1000] image_3608 • 1.87 s
+[803/1000] image_3609 • 0.88 s
+[804/1000] image_3610 • 0.59 s
+[805/1000] image_3611 • 2.95 s
+[806/1000] image_3613 • 2.57 s
+[807/1000] image_3620 • 1.24 s
+[808/1000] image_3621 • 2.13 s
+[809/1000] image_3624 • 1.18 s
+[810/1000] image_3626 • 1.43 s
+[811/1000] image_3627 • 0.85 s
+[812/1000] image_3629 • 2.65 s
+[813/1000] image_3630 • 0.89 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[814/1000] image_3631 • 3.22 s
+[815/1000] image_3634 • 2.00 s
+[816/1000] image_3635 • 2.95 s
+[33mResized image size (6088x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[817/1000] image_3637 • 3.41 s
+[33mResized image size (5655x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[818/1000] image_3638 • 4.18 s
+[819/1000] image_3640 • 3.09 s
+[820/1000] image_3641 • 2.53 s
+[821/1000] image_3643 • 1.72 s
+[822/1000] image_3646 • 2.84 s
+[33mResized image size (6000x3900) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[823/1000] image_3647 • 2.27 s
+[33mResized image size (5876x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[824/1000] image_3648 • 3.21 s
+[825/1000] image_3650 • 0.58 s
+[826/1000] image_3652 • 0.72 s
+[33mResized image size (4052x3462) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[827/1000] image_3653 • 2.89 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[828/1000] image_3654 • 3.48 s
+[829/1000] image_3657 • 1.85 s
+[830/1000] image_3660 • 2.18 s
+[831/1000] image_3662 • 1.80 s
+[832/1000] image_3664 • 2.71 s
+[833/1000] image_3666 • 1.17 s
+[834/1000] image_3668 • 1.34 s
+[835/1000] image_3669 • 2.87 s
+[836/1000] image_3671 • 2.57 s
+[837/1000] image_3674 • 2.37 s
+[838/1000] image_3675 • 6.88 s
+[839/1000] image_3678 • 1.91 s
+[840/1000] image_3679 • 0.92 s
+[841/1000] image_3680 • 1.27 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[842/1000] image_3682 • 2.94 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[843/1000] image_3683 • 3.47 s
+[844/1000] image_3684 • 1.88 s
+[845/1000] image_3685 • 2.05 s
+[846/1000] image_3694 • 0.61 s
+[847/1000] image_3698 • 2.63 s
+[848/1000] image_3699 • 0.72 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[849/1000] image_3703 • 3.00 s
+[850/1000] image_3704 • 1.09 s
+[851/1000] image_3707 • 1.06 s
+[852/1000] image_3708 • 1.51 s
+[853/1000] image_3709 • 1.48 s
+[854/1000] image_3710 • 1.27 s
+[855/1000] image_3715 • 1.02 s
+[33mResized image size (4007x3635) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[856/1000] image_3720 • 4.40 s
+[857/1000] image_3723 • 2.63 s
+[858/1000] image_3730 • 3.00 s
+[859/1000] image_3731 • 0.47 s
+[860/1000] image_3732 • 1.02 s
+[861/1000] image_3734 • 2.83 s
+[862/1000] image_3735 • 2.14 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[863/1000] image_3736 • 3.77 s
+[33mResized image size (6069x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[864/1000] image_3738 • 3.55 s
+[865/1000] image_3740 • 0.77 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[866/1000] image_3742 • 2.99 s
+[867/1000] image_3743 • 1.44 s
+[868/1000] image_3745 • 1.23 s
+[869/1000] image_3747 • 0.95 s
+[870/1000] image_3749 • 1.51 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[871/1000] image_3752 • 3.17 s
+[872/1000] image_3753 • 0.83 s
+[873/1000] image_3754 • 0.66 s
+[874/1000] image_3755 • 1.84 s
+[875/1000] image_3757 • 1.38 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[876/1000] image_3759 • 3.78 s
+[877/1000] image_3760 • 1.41 s
+[878/1000] image_3762 • 0.86 s
+[879/1000] image_3765 • 1.86 s
+[880/1000] image_3766 • 1.96 s
+[33mResized image size (3217x4482) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[881/1000] image_3770 • 3.53 s
+[33mResized image size (3353x4578) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[882/1000] image_3772 • 3.62 s
+[883/1000] image_3774 • 2.00 s
+[884/1000] image_3775 • 1.47 s
+[885/1000] image_3776 • 2.10 s
+[886/1000] image_3777 • 1.96 s
+[887/1000] image_3778 • 0.71 s
+[33mResized image size (3353x4578) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[888/1000] image_3781 • 3.62 s
+[889/1000] image_3782 • 2.26 s
+[890/1000] image_3783 • 0.98 s
+[891/1000] image_3784 • 2.16 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[892/1000] image_3787 • 3.52 s
+[893/1000] image_3788 • 1.09 s
+[894/1000] image_3790 • 1.10 s
+[895/1000] image_3791 • 1.51 s
+[896/1000] image_3793 • 2.60 s
+[33mResized image size (3353x4578) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[897/1000] image_3794 • 3.61 s
+[898/1000] image_3795 • 1.56 s
+[33mResized image size (4072x2712) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[899/1000] image_3796 • 2.18 s
+[900/1000] image_3801 • 2.00 s
+[901/1000] image_3802 • 1.32 s
+[902/1000] image_3804 • 1.29 s
+[903/1000] image_3807 • 2.50 s
+[904/1000] image_3809 • 1.36 s
+[905/1000] image_3811 • 2.27 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[906/1000] image_3813 • 2.99 s
+[907/1000] image_3814 • 1.00 s
+[908/1000] image_3816 • 0.62 s
+[909/1000] image_3817 • 0.86 s
+[910/1000] image_3819 • 1.90 s
+[33mResized image size (3353x4578) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[911/1000] image_3820 • 3.61 s
+[912/1000] image_3821 • 1.20 s
+[913/1000] image_3822 • 1.39 s
+[914/1000] image_3826 • 0.44 s
+[915/1000] image_3827 • 2.14 s
+[916/1000] image_3828 • 3.18 s
+[917/1000] image_3829 • 0.91 s
+[33mResized image size (4037x2170) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[918/1000] image_3835 • 2.02 s
+[919/1000] image_3837 • 0.87 s
+[920/1000] image_3838 • 3.25 s
+[921/1000] image_3844 • 1.92 s
+[922/1000] image_3845 • 2.56 s
+[923/1000] image_3847 • 2.63 s
+[924/1000] image_3848 • 3.39 s
+[925/1000] image_3850 • 1.10 s
+[926/1000] image_3851 • 0.89 s
+[927/1000] image_3853 • 1.10 s
+[928/1000] image_3857 • 0.33 s
+[33mResized image size (3217x4482) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[929/1000] image_3858 • 3.54 s
+[930/1000] image_3859 • 1.99 s
+[931/1000] image_3861 • 1.84 s
+[932/1000] image_3863 • 1.96 s
+[933/1000] image_3864 • 1.89 s
+[33mResized image size (4224x3372) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[934/1000] image_3865 • 3.17 s
+[935/1000] image_3866 • 1.54 s
+[936/1000] image_3867 • 0.94 s
+[937/1000] image_3868 • 0.80 s
+[938/1000] image_3871 • 0.97 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[939/1000] image_3873 • 3.38 s
+[940/1000] image_3876 • 1.71 s
+[941/1000] image_3877 • 1.35 s
+[942/1000] image_3878 • 0.72 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[943/1000] image_3880 • 3.44 s
+[944/1000] image_3884 • 0.78 s
+[33mResized image size (4075x3317) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[945/1000] image_3887 • 3.71 s
+[946/1000] image_3889 • 1.07 s
+[947/1000] image_3891 • 1.08 s
+[33mResized image size (5992x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[948/1000] image_3892 • 3.26 s
+[949/1000] image_3893 • 4.31 s
+[950/1000] image_3894 • 1.90 s
+[951/1000] image_3896 • 1.14 s
+[952/1000] image_3897 • 2.03 s
+[953/1000] image_3898 • 2.50 s
+[954/1000] image_3901 • 2.22 s
+[955/1000] image_3902 • 1.28 s
+[956/1000] image_3904 • 0.69 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[957/1000] image_3905 • 3.06 s
+[33mResized image size (7008x4960) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[958/1000] image_3915 • 3.06 s
+[33mResized image size (3353x4578) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[959/1000] image_3917 • 3.59 s
+[960/1000] image_3918 • 1.54 s
+[961/1000] image_3919 • 1.94 s
+[962/1000] image_3920 • 2.23 s
+[963/1000] image_3921 • 3.55 s
+[964/1000] image_3922 • 2.21 s
+[965/1000] image_3924 • 0.67 s
+[966/1000] image_3928 • 1.31 s
+[967/1000] image_3931 • 1.57 s
+[968/1000] image_3934 • 3.26 s
+[969/1000] image_3935 • 1.37 s
+[970/1000] image_3936 • 1.99 s
+[971/1000] image_3939 • 1.07 s
+[972/1000] image_3942 • 0.73 s
+[973/1000] image_3943 • 1.90 s
+[974/1000] image_3944 • 0.79 s
+[975/1000] image_3946 • 1.33 s
+[976/1000] image_3947 • 2.17 s
+[977/1000] image_3948 • 2.30 s
+[33mResized image size (3217x4482) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[978/1000] image_3949 • 3.57 s
+[979/1000] image_3950 • 0.94 s
+[980/1000] image_3951 • 0.68 s
+[981/1000] image_3955 • 1.34 s
+[982/1000] image_3956 • 1.41 s
+[983/1000] image_3958 • 1.79 s
+[984/1000] image_3961 • 1.54 s
+[985/1000] image_3964 • 1.53 s
+[986/1000] image_3966 • 2.03 s
+[33mResized image size (6000x3900) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[987/1000] image_3967 • 2.75 s
+[988/1000] image_3968 • 2.20 s
+[989/1000] image_3971 • 2.27 s
+[990/1000] image_3972 • 1.35 s
+[991/1000] image_3974 • 0.70 s
+[992/1000] image_3977 • 0.92 s
+[993/1000] image_3986 • 1.25 s
+[994/1000] image_3987 • 1.31 s
+[995/1000] image_3990 • 0.88 s
+[996/1000] image_3991 • 2.29 s
+[997/1000] image_3994 • 0.70 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[998/1000] image_3996 • 3.23 s
+[33mResized image size (3128x4566) exceeds max_side_limit of 4000. Resizing to fit within limit.[0m
+[999/1000] image_3998 • 3.47 s
+[1000/1000] image_3999 • 2.51 s
+/tmp/sn14-08-p6v2sbfr/03_predictions/ppocrv6_baseline.jsonl
+/tmp/sn14-08-p6v2sbfr/03_predictions/proposed_method.jsonl
+/tmp/sn14-08-p6v2sbfr/03_predictions/v33_r2.jsonl
