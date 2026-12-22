@@ -12,10 +12,11 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 from evaluate_ar import normalize, read_label
-from final_predict import FILES, check_export
+from final_predict import FILES
 from final_score import evaluate
-from predict import CONFIGS, read_json
+from predict import read_json
 from prepare_data import PROJECT, add_data_args
+from verify_kaggle import check_summary, verify
 
 INK, SEA, DIM = "#152F41", "#006962", "#425C6B"
 MINT, LIGHT, LINE, RED = "#E2F3EF", "#F0F4F6", "#CDDBDE", "#9B4426"
@@ -23,16 +24,17 @@ WIDTH, HEIGHT = A4
 L, R = 40, WIDTH - 40
 W = R - L
 ZHANG = "https://asciences.org/index.php/ojs/article/download/107/105#page=3"
+KAGGLE = "https://www.kaggle.com/code/thinhdo05/final-test-ppocrv6"
 CASES = [
     ("image_3127", "Đúng chữ, sai vị trí",
-     "Bản gốc có đúng 13 chữ mở đầu của nhãn nhưng đặt chúng ở vị trí 182–194. V2 đưa cả cụm "
+     "Bản gốc có đúng 13 chữ mở đầu của nhãn nhưng đặt chúng ở vị trí 182 đến 194. V2 đưa cả cụm "
      "lên đầu trang. Chỉ thay cách ghép vùng đã nâng AR của trang từ 0,98% lên 94,12%."),
     ("image_2100", "Sửa được nhiều chữ",
      "Đối chiếu 13 vị trí đầu, V2 khớp 2 vị trí, R2 khớp 10. R2 đã đọc đúng ba chữ mở đầu "
      "nhưng vẫn nhầm ở vị trí 4, 8 và 12. Lợi ích ở đây đến sau bước sắp thứ tự đọc."),
     ("image_2001", "Chuyển cột quá sớm",
      "R2 sửa đúng chữ thứ tư nhưng sau chữ thứ năm, cả V2 và R2 đều nhảy tới cụm ở vị trí "
-     "16–20 của nhãn. Mô hình nhận dạng mới vẫn chịu ảnh hưởng của thứ tự ghép vùng V2."),
+     "16 đến 20 của nhãn. Mô hình nhận dạng mới vẫn chịu ảnh hưởng của thứ tự ghép vùng V2."),
 ]
 
 
@@ -138,8 +140,8 @@ def method_page():
          "10 lượt trong các dòng train hợp lệ. Nhóm mở rộng đầu ra CTC, bảng nhúng và phép chiếu "
          "NRTR. Nếu mô hình cũ thường đọc một chữ mới thành cùng một chữ cũ trên train, nhóm "
          "dùng lớp cũ đó để khởi tạo lớp mới. Mô hình xuất dùng bộ giải mã CTC.")
-    para(646, "Trong 462 chữ mới, 385 chữ có từ 10 đến 99 lượt. Với cùng 43.200 lượt lấy mẫu, "
-         "nhánh lấy mẫu đều U gặp 4.428 dòng chứa chữ hiếm, còn nhánh R gặp 10.800 lượt. "
+    para(646, "Trong 462 chữ mới, 385 chữ có từ 10 đến 99 lượt. Trong 43.200 lượt lấy mẫu, "
+         "nhánh U lấy đều nên có 4.428 lượt chứa chữ hiếm, còn nhánh R có 10.800 lượt. "
          "Nhánh R ưu tiên chữ ít gặp theo nghịch đảo căn bậc hai tần suất và giới hạn mỗi "
          "dòng tối đa ba lượt. Nhóm gọi mốc thứ hai của mỗi nhánh là U2 và R2.")
     box(L, 716, W, 57, MINT)
@@ -149,7 +151,7 @@ def method_page():
     pdf.showPage()
 
 
-def setup_page(meta):
+def setup_page(run):
     head(2, "2. Thiết lập",
          "Nhóm dùng danh sách chia chính thức của M5HisDoc Regular và chỉ đánh giá ảnh nguyên trang.")
     heading(142, "Dữ liệu và cách chọn cấu hình")
@@ -169,16 +171,22 @@ def setup_page(meta):
          "0,20 điểm trên nhóm có dưới 1% chữ mới. Mức tăng so với B2 phải còn dương trên 200 "
          "trang cuối. Nhóm đã chấm gốc và V2 ở giai đoạn trước, sau đó khóa R2 theo validation "
          "rồi chạy lại cả ba trên test.")
-    heading(488, "Suy luận và khả năng tái lập")
-    para(510, "Ba hệ thống nhận cùng 1.000 ảnh test R. PP-OCRv6_medium_det phát hiện vùng một lần "
-         "mỗi ảnh. Các ngưỡng điểm ảnh và hộp là 0,30 và 0,60, hệ số mở rộng 1,5, cạnh ngắn tối thiểu "
-         "64 px. Tắt xoay trang, chỉnh cong và xoay dòng. PP-OCRv6_medium_rec gốc và R2 nhận "
-         "cùng ảnh cắt, mỗi lô 6 vùng, ngưỡng nhận dạng bằng 0.")
-    v = meta["versions"]
-    para(588, f"Test trên GTX 1650 Ti với Python {v['python']}, PaddlePaddle GPU {v['paddlepaddle-gpu']}, "
-         f"PaddleOCR {v['paddleocr']}, PaddleX {v['paddlex']} và RapidFuzz 3.14.3. Cấu hình frozen.json "
-         "và r2.json lưu tham số cùng SHA-256. Chạy final_predict.py trước, sau đó final_score.py "
-         "mới đọc nhãn test theo thứ tự dòng trong tệp.", size=10.3, step=14.5)
+    heading(482, "Suy luận trên Kaggle")
+    link(L+343, 481, "Mở notebook 08 trên Kaggle", KAGGLE)
+    para(502, "PP-OCRv6_medium_det phát hiện vùng một lần trên mỗi ảnh. Ngưỡng điểm ảnh và hộp "
+         "là 0,30 và 0,60, hệ số mở rộng 1,5, cạnh ngắn tối thiểu 64 px. Tắt xoay trang, chỉnh cong "
+         "và xoay dòng. PP-OCRv6_medium_rec gốc và R2 nhận cùng ảnh cắt, mỗi lô 6 vùng, ngưỡng "
+         "nhận dạng bằng 0. Các tệp frozen.json và r2.json lưu cấu hình và mã băm checkpoint.",
+         size=10.4, step=14.5)
+    v = run["versions"]
+    minutes, seconds = divmod(round(run["last_attempt_seconds"]), 60)
+    box(L, 560, W, 33, MINT)
+    text(L+10, 581, f"1.000 trang   /   1 Tesla T4   /   {minutes} phút {seconds:02d} giây", 11, "Bold", SEA)
+    text(R-10, 581, f"Phiên {run['run_id']}", 9.8, "Bold", SEA, True)
+    para(608, f"Python {v['python']}, PaddlePaddle GPU {v['paddlepaddle-gpu']}, PaddleOCR {v['paddleocr']}, "
+         f"PaddleX {v['paddlex']} và RapidFuzz {v['rapidfuzz']}. Thời gian trên tính cho bước dự đoán "
+         "cả ba hệ thống, không dùng bản chép lưu sẵn. Sau khi xuất đủ ba JSONL, bộ chấm mới đọc "
+         "nhãn test theo thứ tự dòng trong tệp.", size=10.1, step=13.3)
     heading(656, "Độ chính xác toàn trang (AR)")
     box(L, 668, W, 31, MINT)
     text(L+12, 688, "AR trang (%)  =  100 × [1 − (S + D + I) / N]", 12.3, "Bold", SEA)
@@ -202,7 +210,7 @@ def results_page(val, test, study):
     base, v2, r2 = scores
     reference = float(test["comparison.csv"][-1]["ar_percent"])
     table(124, [158, 168, 102, 87], ["Phương pháp", "Nguồn kết quả", "Validation (%)", "Test (%)"], [
-        [name, "Nhóm tự chạy", num(v["ar_percent"], 4), num(s, 4)]
+        [name, "Nhóm tự chạy trên Kaggle", num(v["ar_percent"], 4), num(s, 4)]
         for name, v, s in zip(names, val["comparison.csv"], scores, strict=True)
     ] + [["Zhang et al. (2026)", "Bảng 1(a), công bố", "—", num(reference)]],
           left=2, highlight=3, h=26, size=10.4)
@@ -212,7 +220,7 @@ def results_page(val, test, study):
         x = L + 12 + i*171
         text(x, 290, label, 10.2, "Bold", SEA)
         text(x, 315, num(value, 4, True), 16.8, "Bold", SEA)
-    text(R, 345, "Đơn vị trên tập test là điểm phần trăm.", 9.6, "Body", DIM, True)
+    text(R, 345, "Mức tăng AR trên test R, tính bằng điểm phần trăm.", 9.6, "Body", DIM, True)
     heading(368, "Vì sao AR của bản gốc thấp?")
     better = sum(r["v2_vs_baseline_pp"] > 0 for r in rows)
     para(390, f"Chỉ đổi thứ tự đọc đã tăng điểm ở {better} trang test dù mọi ký tự vẫn giữ nguyên. "
@@ -233,7 +241,7 @@ def results_page(val, test, study):
         for key, name in zip(FILES, names, strict=True)
     ], highlight=3, h=23)
     fewer = sum(r["proposed_s"] - r["r2_s"] for r in rows)
-    para(743, f"So với V2, R2 giảm nhiều nhất ở lỗi thay chữ với {count(fewer)} phép thay ít hơn. "
+    para(743, f"R2 giảm {count(fewer)} phép thay so với V2. Đây là loại lỗi giảm nhiều nhất. "
          f"R2 vượt bản gốc tự chạy theo hướng 1 và còn thấp hơn mốc công bố {num(reference-r2, 4)} "
          "điểm phần trăm.", size=10.2, step=14)
     link(L, 778, "Zhang et al. (2026)   /   Bảng 1(a)   /   Kết quả công bố trên test R", ZHANG)
@@ -283,11 +291,11 @@ def main():
     parser.add_argument("--output", type=Path, default=PROJECT / "report.pdf")
     parser.add_argument("--fonts", type=Path, default=Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts")
     args = parser.parse_args()
-    check_export(CONFIGS.parent / "models/r2")
+    run = verify()
     val, _ = evaluate(args.data_root, PROJECT, "val")
     test, texts = evaluate(args.data_root, PROJECT, "test")
     study = read_json(PROJECT / "04_results/validation/r2_analysis.json")
-    meta = read_json(PROJECT / "03_predictions/v33_r2.meta.json")
+    check_summary(run, test["per_page.csv"], texts)
     for name, file in [("Body", "segoeui.ttf"), ("Bold", "segoeuib.ttf"), ("Han", "simhei.ttf")]:
         pdfmetrics.registerFont(TTFont(name, str(args.fonts / file)))
     pdf = Canvas(str(args.output), pagesize=A4, invariant=1)
@@ -295,7 +303,7 @@ def main():
     pdf.setAuthor("Đỗ Quốc Thịnh, Đặng Nguyễn Thái Đạt, Cù Văn Nhựt")
     pdf.setSubject("Giao thức B | So sánh PP-OCRv6 Medium gốc, V2 và V3.3 R2")
     method_page()
-    setup_page(meta)
+    setup_page(run)
     results_page(val, test, study)
     errors_page(test["per_page.csv"], texts, args.data_root / "M5HisDoc_regular/label_textline")
     pdf.save()
