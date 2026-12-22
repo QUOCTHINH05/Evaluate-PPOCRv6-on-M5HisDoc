@@ -181,6 +181,7 @@ def analyze(data_root, work_dir, output):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     add_data_args(cli, select_split=False)
-    cli.add_argument("--work-dir", type=Path, default=PROJECT / "v32")
+    default_work = PROJECT / "v32" if (PROJECT / "v32").is_dir() else PROJECT / "runs/kaggle/v32"
+    cli.add_argument("--work-dir", type=Path, default=default_work)
     cli.add_argument("--output", type=Path, default=PROJECT / "runs/v32_analysis")
     analyze(**vars(cli.parse_args()))
