@@ -1,3 +1,4 @@
 ﻿method,source,split,n_pages,ar_percent,delta_pp
 PP-OCRv6 Medium gốc,Nhóm tự chạy,R-val,1000,7.007590,
-PP-OCRv6 Medium + thứ tự đọc,Nhóm tự chạy,R-val,1000,71.364366,+64.356777
+V2 · PP-OCRv6 + thứ tự đọc,Nhóm tự chạy,R-val,1000,71.364366,+64.356777
+V3.3 R2 · V2 + nhận dạng tinh chỉnh,Nhóm tự chạy,R-val,1000,79.661578,+72.653988

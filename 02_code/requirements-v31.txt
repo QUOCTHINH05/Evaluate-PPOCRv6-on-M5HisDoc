@@ -1,6 +1,5 @@
 # Python 3.11/3.12 CPU. Kaggle uses the isolated GPU environment in notebook 05.
 -r requirements.txt
-opencv-contrib-python==4.10.0.84
 PyYAML>=6.0,<7
 scikit-image==0.25.2
 scipy>=1.14,<2

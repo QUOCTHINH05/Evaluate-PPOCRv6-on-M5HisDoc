@@ -3,6 +3,8 @@
 *.jsonl text eol=lf
 *.pdf binary
 *.zip binary
+*.pdiparams binary
+02_code/models/r2/inference.* -text -diff
 
 # Notebook 04 lưu từng byte của mã nguồn V2, kể cả tệp có cả LF và CRLF.
 02_code/layout_bands.py -text whitespace=cr-at-eol

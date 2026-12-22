@@ -1,12 +1,30 @@
+# Môi trường, mô hình và tệp tạm
 .venv/
 .cache/
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
-tmp/
-runs/
+.pytest_cache/
 *.local.json
+/tmp/
+/runs/
+/logs/
+/.matplotlib/
+*.pdparams
+*.pdopt
+*.pd
+*.pdiparams
+!02_code/models/r2/inference.pdiparams
+
+# Dữ liệu cục bộ và bản xuất từ Kaggle
 /M5HisDoc*/
 /data/
+/SN14_validation/
+/SN14_test/
+/test_result/
+/v31/
+/v32/
+/v33/
 *.zip
-04_results/examples.jsonl
+*.zip.part
+examples.jsonl

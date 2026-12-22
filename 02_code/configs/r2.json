@@ -1,0 +1,63 @@
+{
+  "name": "V3.3 R2",
+  "validation_selection": {
+    "n_dev": 800,
+    "b2_ar": 78.56234088981827,
+    "low_pages": 118,
+    "best_per_branch": {
+      "U": "U2",
+      "R": "R2"
+    },
+    "min_gain_pp": 0.5,
+    "max_low_drop_pp": 0.2,
+    "candidates": {
+      "U1": {
+        "dev_ar": 78.71360617366065,
+        "delta_vs_b2_pp": 0.15126528384237758,
+        "delta_low_pp": -0.0031512155155439814,
+        "delta_vs_best_u_pp": -0.29012422465736165,
+        "passed": false
+      },
+      "U2": {
+        "dev_ar": 79.00373039831801,
+        "delta_vs_b2_pp": 0.44138950849973924,
+        "delta_low_pp": 0.17525388612911286,
+        "delta_vs_best_u_pp": 0.0,
+        "passed": false
+      },
+      "R1": {
+        "dev_ar": 78.91923719730289,
+        "delta_vs_b2_pp": 0.3568963074846181,
+        "delta_low_pp": -0.10305044717426881,
+        "delta_vs_best_u_pp": -0.08449320101512114,
+        "passed": false
+      },
+      "R2": {
+        "dev_ar": 79.15025988379065,
+        "delta_vs_b2_pp": 0.5879189939723801,
+        "delta_low_pp": -0.006413403187053746,
+        "delta_vs_best_u_pp": 0.14652948547264089,
+        "passed": true
+      }
+    },
+    "selected": "R2",
+    "passes_dev": true
+  },
+  "check_gain_pp": 0.6196318753831942,
+  "export": {
+    "best_sha256": "7b5574e13cf46757aaadf9452ab937b74ce37a06ced042e31ca1288cead8d148",
+    "files": {
+      "inference.json": "07b2c9955fbb3d712159048eb7a502be2591b2747d74c9a97be7137163d8cf35",
+      "inference.yml": "4b62fa86213ccdb2cb11098112d879367f196acbd8f31a28caf490785079a13c",
+      "inference.pdiparams": "e8ad225cf237eb4b871d5d5d007ff8c12029a6709c41f19741a4e363ff64f6bf"
+    }
+  },
+  "v2_lock_sha256": "c96af30c4770e934f09c71bb2b007e737755587b503abc33a7751de7391ad836",
+  "dictionary_size": 19170,
+  "dictionary_sha256": "5f75e83a9bfa9efcecf2ce6e159c1844142478569818043ab29ab38a0ef0d420",
+  "remove_proposed": [
+    "#"
+  ],
+  "validator_sha256": "7a09ac3c77f0b74b201fd51d6b5ae878ec8512ae37e103273aded16ba61b31bc",
+  "val_prediction_sha256": "23adf72cbe6f66e32a5507ac2a1578e65b7091bd596d1e365d0686223b40b909"
+}

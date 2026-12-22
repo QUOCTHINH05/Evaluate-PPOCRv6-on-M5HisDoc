@@ -1,0 +1,75 @@
+{
+  "ocr": {
+    "text_detection_model_name": "PP-OCRv6_medium_det",
+    "text_recognition_model_name": "PP-OCRv6_medium_rec",
+    "use_doc_orientation_classify": false,
+    "use_doc_unwarping": false,
+    "use_textline_orientation": false,
+    "text_recognition_batch_size": 6,
+    "text_rec_score_thresh": 0.0,
+    "text_det_limit_side_len": 64,
+    "text_det_limit_type": "min",
+    "text_det_thresh": 0.3,
+    "text_det_box_thresh": 0.6,
+    "text_det_unclip_ratio": 1.5,
+    "device": "gpu:0"
+  },
+  "versions": {
+    "python": "3.13.16",
+    "paddleocr": "3.7.0",
+    "paddlex": "3.7.2",
+    "paddlepaddle-gpu": "3.2.2",
+    "numpy": "2.3.5",
+    "opencv-contrib-python": "4.10.0.84",
+    "Pillow": "12.1.0"
+  },
+  "checkpoints_sha256": {
+    "PP-OCRv6_medium_det": {
+      "inference.json": "0f1a7ec35da36173529c7a60238b7f7919e3831929c3f700ad90ad4896adecd5",
+      "inference.yml": "7298d5ead546584af2504d03355f881ac7a7bc0eb1e282d3e159277c1d0af871",
+      "inference.pdiparams": "85218d2e3d98f5a21c58b4220627be923a97aee5db3cc71f39536ab31ac53960"
+    },
+    "PP-OCRv6_medium_rec": {
+      "inference.json": "0b2e25e990bd072f1bf77d59d67d508bce6c4bd44af6624e0fb27d6da2cd00e8",
+      "inference.yml": "991b700facf5b50a7de193468207d5f4255b538dde0d312ae3b7c7a9b6873129",
+      "inference.pdiparams": "1b01c79a914587933f615569e75de54f2e638ebb5d3f3b3c1b38c24ede8c7319"
+    }
+  },
+  "split": "val",
+  "n_pages": 1000,
+  "ids_sha256": "f2544e62575f00525adfaccf328e95ff5ea6e78febeb1aa0d0509ab59b6e604b",
+  "input_sha256": "1d4e9bae8fb44681cabe44c07b222de5bd3764ba9d22bac33d40cb0064560a5d",
+  "order": {
+    "algorithm": "aligned_graph",
+    "bands": {
+      "start_span": 1.0,
+      "min_aspect": 0.65,
+      "min_height": 16,
+      "min_spacing": 4,
+      "cross_penalty": 2.0,
+      "min_support": 3,
+      "min_extent": 0.3,
+      "anchor": 0.35
+    },
+    "columns": {
+      "column_tolerance": 0.55,
+      "max_y_overlap": 0.45
+    }
+  },
+  "remove_proposed": [
+    "#"
+  ],
+  "validator_sha256": "7a09ac3c77f0b74b201fd51d6b5ae878ec8512ae37e103273aded16ba61b31bc",
+  "method": "r2",
+  "fine_tuning": true,
+  "r2_export": {
+    "best_sha256": "7b5574e13cf46757aaadf9452ab937b74ce37a06ced042e31ca1288cead8d148",
+    "files": {
+      "inference.json": "07b2c9955fbb3d712159048eb7a502be2591b2747d74c9a97be7137163d8cf35",
+      "inference.yml": "4b62fa86213ccdb2cb11098112d879367f196acbd8f31a28caf490785079a13c",
+      "inference.pdiparams": "e8ad225cf237eb4b871d5d5d007ff8c12029a6709c41f19741a4e363ff64f6bf"
+    }
+  },
+  "r2_lock_sha256": "aeb199d5e0f7773236da3c7a26f081c895a487002320e371c0f06cf38ab82d4d",
+  "predictions_sha256": "23adf72cbe6f66e32a5507ac2a1578e65b7091bd596d1e365d0686223b40b909"
+}

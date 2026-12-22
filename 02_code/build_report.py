@@ -1,10 +1,8 @@
-"""Tạo báo cáo kết quả đã chốt từ CSV, dự đoán và hai trích đoạn nhãn test."""
+"""Xuất báo cáo nhóm SN14 sau khi chấm lại ba hệ thống và đối chiếu hai tập CSV."""
 import argparse
-import csv
-import json
 import os
 from pathlib import Path
-from statistics import median
+from statistics import fmean
 
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
@@ -13,189 +11,268 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
-from check_freeze import LOCK, text_hash, verify_code, verify_run
-from evaluate_ar import normalize, read_label, read_predictions
-from prepare_data import PREDICTIONS, PROJECT, add_data_args
+from evaluate_ar import normalize, read_label
+from final_predict import FILES, check_export
+from final_score import evaluate
+from predict import CONFIGS, read_json
+from prepare_data import PROJECT, add_data_args
 
-RESULTS = PROJECT / "04_results"
-BLUE = "#315D85"
-INK, TEAL, MUTED, LINE = "#152F41", "#006D67", "#425F70", "#CFDDE0"
-GOLD, MINT = "#9A441F", "#E7F4EF"
+INK, SEA, DIM = "#152F41", "#006962", "#425C6B"
+MINT, LIGHT, LINE, RED = "#E2F3EF", "#F0F4F6", "#CDDBDE", "#9B4426"
 WIDTH, HEIGHT = A4
-LEFT, RIGHT = 40, WIDTH - 40
-W = RIGHT - LEFT
+L, R = 40, WIDTH - 40
+W = R - L
+ZHANG = "https://asciences.org/index.php/ojs/article/download/107/105#page=3"
+CASES = [
+    ("image_3127", "Đúng chữ, sai vị trí",
+     "Bản gốc có đúng 13 chữ mở đầu của nhãn nhưng đặt chúng ở vị trí 182–194. V2 đưa cả cụm "
+     "lên đầu trang. Chỉ thay cách ghép vùng đã nâng AR của trang từ 0,98% lên 94,12%."),
+    ("image_2100", "Sửa được nhiều chữ",
+     "Đối chiếu 13 vị trí đầu, V2 khớp 2 vị trí, R2 khớp 10. R2 đã đọc đúng ba chữ mở đầu "
+     "nhưng vẫn nhầm ở vị trí 4, 8 và 12. Lợi ích ở đây đến sau bước sắp thứ tự đọc."),
+    ("image_2001", "Chuyển cột quá sớm",
+     "R2 sửa đúng chữ thứ tư nhưng sau chữ thứ năm, cả V2 và R2 đều nhảy tới cụm ở vị trí "
+     "16–20 của nhãn. Mô hình nhận dạng mới vẫn chịu ảnh hưởng của thứ tự ghép vùng V2."),
+]
 
 
-def read_csv(name):
-    with (RESULTS / name).open(encoding="utf-8-sig", newline="") as f:
-        return list(csv.DictReader(f))
+def num(value, digits=2, signed=False):
+    return format(float(value), ("+" if signed else "") + f".{digits}f").replace(".", ",").replace("-", "−")
 
 
-def number(x, signed=False):
-    return format(float(x), "+.2f" if signed else ".2f").replace(".", ",")
+def count(value):
+    return f"{value:,}".replace(",", ".")
 
 
-def txt(x, y, value, size=10.5, font="Body", color=INK, align="left"):
+def box(x, y, w, h, color):
+    pdf.setFillColor(HexColor(color))
+    pdf.rect(x, HEIGHT - y - h, w, h, fill=1, stroke=0)
+
+
+def text(x, y, value, size=10.7, font="Body", color=INK, right=False):
+    width = pdfmetrics.stringWidth(value, font, size)
+    start = x - width if right else x
+    if start < L - 1 or start + width > R + 1 or y > 817:
+        raise ValueError(f"Tràn lề ở {y}: {value}")
     pdf.setFont(font, size)
     pdf.setFillColor(HexColor(color))
-    draw = {"left": pdf.drawString, "right": pdf.drawRightString, "center": pdf.drawCentredString}
-    draw[align](x, HEIGHT - y, str(value))
+    pdf.drawString(start, HEIGHT - y, value)
 
 
-def para(y, value, x=LEFT, width=RIGHT-LEFT, size=10.6, leading=15.5):
+def para(y, value, *, x=L, width=W, size=10.8, step=15.5, color=INK):
     for line in simpleSplit(value, "Body", size, width):
-        txt(x, y, line, size)
-        y += leading
+        text(x, y, line, size, color=color)
+        y += step
     return y
 
 
-def rect(x, y, width, height, color):
-    pdf.setFillColor(HexColor(color))
-    pdf.rect(x, HEIGHT - y - height, width, height, fill=1, stroke=0)
+def heading(y, value):
+    text(L, y, value, 14.2, "Bold", SEA)
 
 
-def section(y, value):
-    txt(LEFT, y, value, 14.6, "Bold", TEAL)
+def link(x, y, label, url):
+    text(x, y, label, 9.6, "Bold", SEA)
+    w = pdfmetrics.stringWidth(label, "Bold", 9.6)
+    box(x, y+3, w, 0.5, SEA)
+    pdf.linkURL(url, (x, HEIGHT-y-4, x+w, HEIGHT-y+11), relative=0)
 
 
 def head(page, title, subtitle):
-    rect(LEFT, 28, 21, 4, TEAL)
-    txt(69, 35, "SN14    /    OCR TOÀN TRANG    /    M5HisDoc-R", 9.2, "Bold", TEAL)
-    txt(RIGHT, 35, "PP-OCRv6    •    GIAO THỨC B", 9.2, "Bold", BLUE, "right")
-    txt(LEFT, 76, title, 23, "Bold")
-    txt(LEFT, 100, subtitle, 10.8, "Body", MUTED)
-    rect(LEFT, 793, W, 0.6, LINE)
-    txt(LEFT, 811, "PP-OCRv6 Medium    /    Cấu hình V2    /    " + text_hash(LOCK)[:16], 9, "Body", MUTED)
-    txt(RIGHT, 811, f"{page}   /   3", 9, "Bold", TEAL, "right")
+    box(L, 29, 21, 4, SEA)
+    text(L+29, 35, "SN14     /     NHẬN DIỆN VĂN BẢN TIẾNG TRUNG", 9, "Bold", SEA)
+    text(R, 35, "M5HisDoc-R     •     GIAO THỨC B", 9, "Bold", DIM, True)
+    text(L, 78, title, 23.5, "Bold")
+    text(L, 102, subtitle, 10.8, "Body", DIM)
+    box(L, 792, W, 0.6, LINE)
+    text(L, 811, "PP-OCRv6 Medium     /     OCR toàn trang     /     Hướng 1", 9.4, color=DIM)
+    text(R, 811, f"{page}   /   4", 9.7, "Bold", SEA, True)
 
 
-def table(y, labels, rows, xs, highlight=-1):
-    for j, values in enumerate([labels] + rows):
-        color = INK if j == 0 else (MINT if j == highlight else "#F1F5F7" if j % 2 else "#FFFFFF")
-        rect(LEFT, y+24*j, W, 24, color)
-        for i, (label, x) in enumerate(zip(values, xs)):
-            txt(x, y+24*j+16, label, 10, "Bold" if j in (0, highlight) else "Body",
-                "#FFFFFF" if j == 0 else TEAL if j == highlight else INK, "left" if i == 0 else "right")
+def table(y, widths, labels, rows, *, highlight=-1, left=1, h=25, size=10):
+    if abs(sum(widths)-W) > 1:
+        raise ValueError(widths)
+    for j, row in enumerate([labels, *rows]):
+        chosen = j == highlight
+        box(L, y, W, h, INK if not j else MINT if chosen else LIGHT if j % 2 else "#FFFFFF")
+        x = L
+        for i, (label, width) in enumerate(zip(row, widths, strict=True)):
+            font = "Bold" if not j or chosen else "Body"
+            if pdfmetrics.stringWidth(label, font, size) > width-14:
+                raise ValueError(f"Ô bảng quá hẹp ({width}): {label}")
+            text(x+8 if i < left else x+width-8, y+h/2+3.4, label, size, font,
+                 "#FFFFFF" if not j else SEA if chosen else INK, i >= left)
+            x += width
+        y += h
+    box(L, y, W, 0.6, LINE)
+    return y
 
 
-def test_page(rows, scores, meta):
-    head(1, "Nhận diện chữ Hán trên tài liệu cổ",
-         "Giao thức B dùng ảnh nguyên trang. Nhóm đánh giá trên 1.000 trang test của M5HisDoc Regular.")
-    base, v2, reference = scores
-    metrics = [("AR gốc", number(base["ar_percent"]) + "%"),
-               ("AR sau khi xếp lại", number(v2["ar_percent"]) + "%"),
-               ("Mức tăng (điểm %)", number(v2["delta_pp"], True))]
-    for i, (label, value) in enumerate(metrics):
-        x = LEFT + i * 174
-        rect(x, 122, 167, 68, MINT if i else "#EDF2F5")
-        txt(x+12, 143, label, 10.3, "Bold", MUTED)
-        txt(x+12, 175, value, 22, "Bold", TEAL if i else INK)
-    section(225, "Thứ tự đọc ảnh hưởng đến điểm toàn trang ra sao?")
-    para(248, "Nhóm chọn PP-OCRv6 Medium vì mô hình trả về cả văn bản và tọa độ từng vùng. Với tài liệu "
-         "viết dọc, một đoạn đúng chữ vẫn có thể nằm sai vị trí trong bản chép. Nhóm giữ nguyên từng vùng "
-         "và chuỗi ký tự để đo riêng tác động của cách ghép chúng thành trang.")
-    para(307, "Bản gốc nối các chuỗi theo thứ tự mô hình trả về. V2 chia trang thành các khối, đọc các cột "
-         "từ phải sang trái và nối các mảnh cùng cột từ trên xuống. Cả hai dùng chung một lượt "
-         "OCR mỗi ảnh. Nhóm không huấn luyện lại và chỉ dùng nhãn để chấm điểm.")
-    section(378, "Kết quả test trên bộ R")
-    table(393, ["Phương pháp", "Nguồn kết quả", "AR trên R (%)"],
-          [[name, row["source"], number(row["ar_percent"])] for name, row in
-           [("PP-OCRv6 Medium gốc", base), ("PP-OCRv6 Medium + V2", v2),
-            (reference["method"], reference)]], [LEFT+10, 421, RIGHT-10], highlight=2)
-    deltas = [float(r["delta_pp"]) for r in rows]
-    gap = float(reference["ar_percent"]) - float(v2["ar_percent"])
-    para(512, f"So với bản gốc, V2 tăng điểm ở {sum(x > 0 for x in deltas)} trang, giữ nguyên ở "
-         f"{deltas.count(0)} trang và giảm ở {sum(x < 0 for x in deltas)} trang. Kết quả của nhóm thấp hơn "
-         f"mốc công bố của Zhang và cộng sự {number(gap)} điểm phần trăm. Mức tăng ở trên được tính "
-         "từ hai kết quả của nhóm trước khi làm tròn.")
-    section(579, "Thiết lập và cách chấm")
-    seconds = meta["ocr_seconds_excluding_init"]
-    para(602, "Kaggle GPU 0 chạy PP-OCRv6_medium_det và PP-OCRv6_medium_rec với PaddleOCR 3.7.0, "
-         "PaddleX 3.7.2 và PaddlePaddle GPU 3.2.2. Nhóm tắt xoay trang, chỉnh cong và xoay dòng. "
-         f"Thời gian OCR trung bình là {number(seconds/len(rows))} giây mỗi trang, chưa tính khởi tạo.")
-    para(661, "Bộ chấm nối các dòng nhãn theo thứ tự trong tệp rồi bỏ khoảng trắng Unicode ở cả hai chuỗi. "
-         "Dấu câu và biến thể chữ Hán được giữ nguyên. Với N ký tự nhãn, RapidFuzz 3.14.3 tính khoảng cách "
-         "Levenshtein. Điểm cuối là trung bình cộng của AR từng trang, giữ cả điểm âm.")
-    rect(LEFT, 727, W, 42, MINT)
-    txt(WIDTH/2, 753, "AR trang (%) = 100 × [1 − (số lần thay + xóa + chèn) / N]", 11.4,
-        "Bold", TEAL, "center")
+def method_page():
+    head(1, "1. Bài toán và phương pháp",
+         "Nhận diện chữ Hán trên tài liệu lịch sử bằng PP-OCRv6 Medium.")
+    box(L, 121, W, 47, LIGHT)
+    for i, (name, student) in enumerate([("Đỗ Quốc Thịnh", "23120089"),
+                                        ("Đặng Nguyễn Thái Đạt", "23120227"),
+                                        ("Cù Văn Nhựt", "23120153")]):
+        x = L + 12 + i * 171
+        text(x, 140, name, 10.7, "Bold")
+        text(x, 156, student, 10, color=DIM)
+    heading(199, "Từ ảnh nguyên trang đến một chuỗi văn bản")
+    para(221, "Mỗi ảnh M5HisDoc-R cần một bản chép theo đúng thứ tự đọc. Một cột nhận dạng đúng "
+         "nhưng đứng sai chỗ có thể làm lệch hàng trăm ký tự khi căn chỉnh. Nhóm chọn PP-OCRv6 "
+         "Medium vì mô hình trả cả tọa độ và văn bản từng vùng. Nhờ đó, nhóm có thể đo riêng "
+         "ảnh hưởng của cách ghép vùng trước khi thay bộ nhận dạng.")
+    table(295, [120, 211, 184], ["Hệ thống", "Nhận dạng từng vùng", "Ghép bản chép"], [
+        ["PP-OCRv6 gốc", "Trọng số Medium gốc", "Thứ tự PaddleOCR trả về"],
+        ["V2", "Giữ nguyên từng chuỗi gốc", "Đồ thị thứ tự đọc"],
+        ["V3.3 R2", "Tinh chỉnh trên dòng train R", "Đồ thị V2, lọc dấu #"],
+    ], left=3, highlight=3)
+    heading(426, "V2  /  Đọc theo cột dọc và theo tầng")
+    para(448, "Nhóm tìm các cụm vùng có mép trên gần thẳng hàng để tách trang thành các khối "
+         "từ trên xuống. Trong mỗi khối, hai mảnh gần trục cột và ít chồng lấn được nối theo "
+         "hướng trên xuống dưới. Khi có nhiều mảnh đủ điều kiện, thuật toán sắp xếp tô pô chọn "
+         "mảnh bên phải trước. Nhóm kiểm tra số lần xuất hiện của từng ký tự trên mỗi trang "
+         "để bảo đảm V2 chỉ hoán vị các vùng.")
+    heading(548, "V3.3 R2  /  Học chữ cổ và tăng số lần gặp chữ hiếm")
+    para(570, "Nhóm tinh chỉnh bộ nhận dạng với từ điển gốc, sau đó bổ sung 462 ký tự có ít nhất "
+         "10 lượt trong các dòng train hợp lệ. Nhóm mở rộng đầu ra CTC, bảng nhúng và phép chiếu "
+         "NRTR. Nếu mô hình cũ thường đọc một chữ mới thành cùng một chữ cũ trên train, nhóm "
+         "dùng lớp cũ đó để khởi tạo lớp mới. Mô hình xuất dùng bộ giải mã CTC.")
+    para(646, "Trong 462 chữ mới, 385 chữ có từ 10 đến 99 lượt. Với cùng 43.200 lượt lấy mẫu, "
+         "nhánh lấy mẫu đều U gặp 4.428 dòng chứa chữ hiếm, còn nhánh R gặp 10.800 lượt. "
+         "Nhánh R ưu tiên chữ ít gặp theo nghịch đảo căn bậc hai tần suất và giới hạn mỗi "
+         "dòng tối đa ba lượt. Nhóm gọi mốc thứ hai của mỗi nhánh là U2 và R2.")
+    box(L, 716, W, 57, MINT)
+    para(737, "Khi xuất bản chép, R2 bỏ riêng dấu # ASCII vì thử nghiệm validation cho thấy dấu "
+         "này thường xuất hiện thừa. Bộ chấm giữ nguyên dấu # trong nhãn và trong hai bản đối chứng.",
+         x=L+11, width=W-22, size=10.4, step=14.5)
     pdf.showPage()
 
 
-def validation_page():
-    head(2, "Cách xác định thứ tự đọc",
-         "Nhóm dùng lại các vùng OCR đã lưu trên Kaggle để so sánh bảy cách ghép văn bản trên validation.")
-    series = [("native", "Thứ tự gốc"), ("center_x", "Sắp theo tâm ngang"),
-              ("columns_v1", "Gom cột V1"), ("bands_v1", "Khe trắng + gom cột V1"),
-              ("graph_only", "Chỉ dùng đồ thị"), ("aligned_only", "Mép trên + gom cột V1"),
-              ("v2", "Mép trên + đồ thị V2")]
-    data = {r["method"]: r for r in read_csv("validation/ablation.csv")}
-    fields = ["dev_800", "check_200", "val_1000"]
-    table(124, ["Phương pháp", "800 trang (%)", "200 trang (%)", "Cả tập (%)"],
-          [[name] + [number(data[key][k]) for k in fields] for key, name in series],
-          [LEFT+10, 311, 431, RIGHT-10], highlight=7)
-    gain = float(data["v2"]["val_1000"]) - float(data["bands_v1"]["val_1000"])
-    para(341, "Trên 800 trang đầu, nhóm thử 486 cấu hình tách khối, giữ cấu hình tốt nhất rồi thử 36 cách "
-         "xếp cột. Nhóm dùng 200 trang cuối để kiểm tra V2 và chốt tham số trước khi chạy test. "
-         f"Trên cả 1.000 trang validation, V2 tăng {number(gain)} điểm phần trăm so với V1.")
-    section(412, "1    Tìm điểm bắt đầu của từng khối văn bản")
-    para(436, "V1 tìm một khe trắng ngang trang. Một cột kéo dài qua khe có thể khiến V1 bỏ qua ranh giới. "
-         "V2 tìm các vùng có mép trên gần thẳng hàng. Nhóm lấy trung vị độ rộng của các hộp dọc làm "
-         "đơn vị w để quy tắc thích ứng với cỡ chữ.")
-    para(493, "Một cụm cần ít nhất ba mép trên trong khoảng w, trải trên ít nhất 30% chiều rộng vùng chữ. "
-         "Mỗi vùng cắt qua ranh giới làm giảm hai điểm hỗ trợ. Khoảng cách giữa hai đầu khối phải lớn hơn "
-         "4w. Khi không đủ bằng chứng, V2 giữ cả trang trong một khối.")
-    section(564, "2    Xác định mảnh chữ nào phải đọc trước")
-    para(588, "Với hai vùng lân cận, V2 nối vùng trên tới vùng dưới nếu hai tâm ngang cách nhau dưới 0,55 "
-         "lần độ rộng trung bình và phần chồng dọc dưới 45% chiều cao vùng ngắn hơn. Các cạnh luôn đi từ "
-         "trên xuống nên đồ thị không có chu trình.")
-    para(645, "Khi sắp xếp tô pô, V2 chọn vùng ngoài cùng bên phải trong số các vùng đã đủ điều kiện đọc. "
-         "Cách này cho phép một tiêu đề rộng đứng trước nhiều dòng chú giải hẹp trong cùng khối.")
-    rect(LEFT, 700, W, 70, MINT)
-    txt(LEFT+12, 720, "Đóng góp của hai bước trên 1.000 trang validation", 10.5, "Bold", TEAL)
-    para(740, "Chỉ thay quy tắc tách khối đã đưa AR từ 57,24% lên 67,47%. Thay tiếp cách xếp cột "
-         "bằng đồ thị đưa AR lên 71,36%. Có thể đối chiếu từng bước trong ablation.csv.",
-         x=LEFT+12, width=W-24, size=10.2)
+def setup_page(meta):
+    head(2, "2. Thiết lập",
+         "Nhóm dùng danh sách chia chính thức của M5HisDoc Regular và chỉ đánh giá ảnh nguyên trang.")
+    heading(142, "Dữ liệu và cách chọn cấu hình")
+    para(164, "Tập train gồm 2.000 trang với 101.370 dòng. Nhóm cắt ảnh theo đa giác train và xoay "
+         "vùng dọc theo PaddleX. Sau khi bỏ dòng rỗng, dòng dài hơn 23 chữ, vượt giới hạn CTC "
+         "hoặc ngoài từ điển, nhóm có 68.150 dòng với từ điển gốc và 85.944 dòng với từ điển mở rộng.")
+    table(219, [137, 109, 104, 165], ["Giai đoạn", "Cỡ từ điển", "Tốc độ học", "Mốc giữ lại"], [
+        ["Tinh chỉnh ban đầu", "18.708", "0,00001", "Epoch 2 trong 3 epoch"],
+        ["Mở rộng từ điển", "19.170", "0,00001", "B2 sau 5.400 bước"],
+        ["Tăng mẫu chữ hiếm", "19.170", "0,000005", "R2 sau 2.700 bước"],
+    ], left=4, highlight=3)
+    para(340, "Huấn luyện trên Kaggle T4 với Adam, batch 16, seed 14, cố định thống kê BatchNorm "
+         "và tối ưu CTC cùng NRTR. Sau khi mở rộng, phần cập nhật cho lớp mới được nhân 10. "
+         "Nhóm chọn epoch 2 theo AR trên 2.048 dòng dev và các mốc sau theo AR trang.")
+    para(400, "Trong 1.000 trang validation, 800 trang đầu dùng chọn tham số và 200 trang cuối để "
+         "kiểm tra. R2 phải hơn B2 ít nhất 0,50 điểm phần trăm, hơn nhánh U tốt nhất và giảm tối đa "
+         "0,20 điểm trên nhóm có dưới 1% chữ mới. Mức tăng so với B2 phải còn dương trên 200 "
+         "trang cuối. Nhóm đã chấm gốc và V2 ở giai đoạn trước, sau đó khóa R2 theo validation "
+         "rồi chạy lại cả ba trên test.")
+    heading(488, "Suy luận và khả năng tái lập")
+    para(510, "Ba hệ thống nhận cùng 1.000 ảnh test R. PP-OCRv6_medium_det phát hiện vùng một lần "
+         "mỗi ảnh. Các ngưỡng điểm ảnh và hộp là 0,30 và 0,60, hệ số mở rộng 1,5, cạnh ngắn tối thiểu "
+         "64 px. Tắt xoay trang, chỉnh cong và xoay dòng. PP-OCRv6_medium_rec gốc và R2 nhận "
+         "cùng ảnh cắt, mỗi lô 6 vùng, ngưỡng nhận dạng bằng 0.")
+    v = meta["versions"]
+    para(588, f"Test trên GTX 1650 Ti với Python {v['python']}, PaddlePaddle GPU {v['paddlepaddle-gpu']}, "
+         f"PaddleOCR {v['paddleocr']}, PaddleX {v['paddlex']} và RapidFuzz 3.14.3. Cấu hình frozen.json "
+         "và r2.json lưu tham số cùng SHA-256. Chạy final_predict.py trước, sau đó final_score.py "
+         "mới đọc nhãn test theo thứ tự dòng trong tệp.", size=10.3, step=14.5)
+    heading(656, "Độ chính xác toàn trang (AR)")
+    box(L, 668, W, 31, MINT)
+    text(L+12, 688, "AR trang (%)  =  100 × [1 − (S + D + I) / N]", 12.3, "Bold", SEA)
+    text(R-12, 688, "AR tập = trung bình 1.000 trang", 10.3, "Bold", SEA, True)
+    para(718, "Kiểm tra đủ và duy nhất từng mã trang. Bỏ khoảng trắng và xuống dòng ở cả hai chuỗi, "
+         "giữ thứ tự, dấu câu và dạng chữ. Căn chỉnh Levenshtein cho số phép thay S, xóa D và chèn I "
+         "trên N ký tự nhãn. Giữ cả dự đoán rỗng và điểm âm.", size=10.3, step=14.5)
+    link(L, 776, "M5HisDoc  /  dữ liệu", "https://github.com/HCIILAB/M5HisDoc")
+    link(L+165, 776, "PP-OCRv6  /  bài báo", "https://arxiv.org/html/2606.13108v1")
+    link(L+335, 776, "PaddleOCR  /  v3.7.0", "https://github.com/PaddlePaddle/PaddleOCR/tree/v3.7.0")
     pdf.showPage()
 
 
-def examples_page(rows, labels, predictions):
-    head(3, "Khi nào xếp lại cột vẫn sai?",
-         "Hai ví dụ lấy từ tập test. Mỗi dòng trích 12 ký tự đầu sau khi bỏ khoảng trắng, điểm tính trên cả trang.")
+
+def results_page(val, test, study):
+    head(3, "3. Kết quả và phân tích lỗi",
+         "AR trung bình trên mỗi tập gồm 1.000 trang R. Chênh lệch tính từ điểm chưa làm tròn.")
+    rows = test["per_page.csv"]
+    names = ["PP-OCRv6 Medium gốc", "V2 · Thứ tự đọc", "V3.3 R2 · Đề xuất"]
+    scores = [fmean(row[key + "_ar"] for row in rows) for key in FILES]
+    base, v2, r2 = scores
+    reference = float(test["comparison.csv"][-1]["ar_percent"])
+    table(124, [158, 168, 102, 87], ["Phương pháp", "Nguồn kết quả", "Validation (%)", "Test (%)"], [
+        [name, "Nhóm tự chạy", num(v["ar_percent"], 4), num(s, 4)]
+        for name, v, s in zip(names, val["comparison.csv"], scores, strict=True)
+    ] + [["Zhang et al. (2026)", "Bảng 1(a), công bố", "—", num(reference)]],
+          left=2, highlight=3, h=26, size=10.4)
+    box(L, 271, W, 57, MINT)
+    for i, (label, value) in enumerate([("V2 so với gốc", v2-base), ("R2 so với V2", r2-v2),
+                                        ("R2 so với gốc", r2-base)]):
+        x = L + 12 + i*171
+        text(x, 290, label, 10.2, "Bold", SEA)
+        text(x, 315, num(value, 4, True), 16.8, "Bold", SEA)
+    text(R, 345, "Đơn vị trên tập test là điểm phần trăm.", 9.6, "Body", DIM, True)
+    heading(368, "Vì sao AR của bản gốc thấp?")
+    better = sum(r["v2_vs_baseline_pp"] > 0 for r in rows)
+    para(390, f"Chỉ đổi thứ tự đọc đã tăng điểm ở {better} trang test dù mọi ký tự vẫn giữ nguyên. "
+         "Vì vậy điểm gốc thấp chủ yếu phản ánh cách nối vùng trên trang dọc. AR toàn trang "
+         "không đo riêng khả năng nhận dạng từng chữ của mô hình.")
+    heading(451, "Phần cải thiện từ bộ nhận dạng và hậu xử lý")
+    top = study["val_ar"]
+    para(473, f"Trên validation, R2 đạt {num(top['v33_raw'], 4)}% trước khi lọc dấu # và "
+         f"{num(top['v33'], 4)}% sau lọc. Cùng áp dụng bộ lọc, R2 hơn B2 0,5943 điểm. Trên 800 "
+         "trang đầu, R2 hơn nhánh lấy mẫu đều U2 0,1465 điểm. Trên 200 trang cuối, R2 tăng "
+         "0,6196 điểm so với B2. Nhóm dùng các trang này qua nhiều vòng phát triển.")
+    para(548, "Trên các dòng dev chứa chữ mới, R2 đọc đúng 306/495 lượt chữ hiếm, so với 227/495 ở "
+         "U2. So với B2, R2 tăng 0,6486 điểm trên 929 trang validation có chữ hiếm nhưng giảm "
+         "0,1168 điểm trên 71 trang còn lại. Lợi ích tập trung ở các trang có chữ hiếm.")
+    heading(615, "Số thao tác chỉnh sửa trên toàn bộ tập test")
+    table(630, [175, 103, 118, 119], ["Phương pháp", "Thay (S)", "Bỏ sót (D)", "Chèn (I)"], [
+        [name, *[count(sum(r[f"{key}_{f}"] for r in rows)) for f in "sdi"]]
+        for key, name in zip(FILES, names, strict=True)
+    ], highlight=3, h=23)
+    fewer = sum(r["proposed_s"] - r["r2_s"] for r in rows)
+    para(743, f"So với V2, R2 giảm nhiều nhất ở lỗi thay chữ với {count(fewer)} phép thay ít hơn. "
+         f"R2 vượt bản gốc tự chạy theo hướng 1 và còn thấp hơn mốc công bố {num(reference-r2, 4)} "
+         "điểm phần trăm.", size=10.2, step=14)
+    link(L, 778, "Zhang et al. (2026)   /   Bảng 1(a)   /   Kết quả công bố trên test R", ZHANG)
+    pdf.showPage()
+
+
+def example(y, page, title, comment, row, texts, labels, start=0, length=13):
+    values = [read_label(labels / f"{page}.txt"), *(texts[k][page] for k in FILES)]
+    heading(y, f"{page}    /    {title}")
+    scores = [num(row[k+"_ar"]) + "%" for k in FILES]
+    text(R, y, "   →   ".join(scores), 10.4, "Bold", SEA, True)
+    for i, (name, value) in enumerate(zip(["Nhãn", "PP-OCRv6 gốc", "V2", "V3.3 R2"], values)):
+        top = y+12+i*25
+        box(L, top, W, 24, MINT if i == 3 else LIGHT)
+        text(L+10, top+16, name, 10.1, "Bold", DIM)
+        fragment = normalize(value)[start:start+length]
+        if not fragment:
+            text(L+130, top+16, "(rỗng)", 10.5, "Body", RED)
+            continue
+        if any(ord(c) not in pdfmetrics.getFont("Han").face.charToGlyph for c in fragment):
+            raise ValueError(f"Thiếu ký tự ở {page} / {name} / {fragment}")
+        text(L+130, top+18, " ".join(fragment), 14, "Han")
+    end = para(y+130, comment, size=10.3, step=14.5)
+    if end > y+176:
+        raise ValueError(f"Chú thích quá dài tại {page}")
+
+
+def errors_page(rows, texts, labels):
+    head(4, "3. Kết quả và phân tích lỗi (tiếp)",
+         "Trích đầu bản chép sau chuẩn hóa. AR cả trang theo thứ tự PP-OCRv6 gốc, V2 và V3.3 R2.")
     by_id = {r["page_id"]: r for r in rows}
-    for page, y, heading, explanation in [
-        ("image_3127", 137, "Đọc đúng điểm bắt đầu",
-         "Năm chữ mở đầu của bản gốc nằm ở vị trí 188–192 trong nhãn dài 204 chữ. V2 đưa phần đầu "
-         "về đúng vị trí. Trên cả trang còn 12 phép thay ký tự, không có phép chèn hay xóa."),
-        ("image_2001", 358, "Chuyển dòng quá sớm",
-         "Ở ký tự thứ tư, V2 dùng một biến thể khác của chữ trong nhãn. Sau ký tự thứ năm, V2 nhảy "
-         "sang đầu dòng nhãn thứ hai. Chuỗi tiếp tục lệch dù ba chữ mở đầu đã đúng.")]:
-        r = by_id[page]
-        section(y, f"{page}    /    {heading}")
-        txt(RIGHT, y, f'{number(r["baseline_ar"])}%   →   {number(r["proposed_ar"])}%',
-            11, "Bold", TEAL if float(r["delta_pp"]) > 0 else GOLD, "right")
-        values = [read_label(labels / (page+".txt")), predictions["baseline"][page],
-                  predictions["proposed"][page]]
-        for i, (name, text) in enumerate(zip(["Nhãn", "PP-OCRv6 gốc", "V2"], values)):
-            top = y+15+32*i
-            rect(LEFT, top, W, 31, MINT if i == 2 else "#EFF4F6")
-            txt(LEFT+12, top+20, name, 10.4, "Bold", MUTED)
-            txt(LEFT+156, top+22, " ".join(normalize(text)[:12]), 16, "Han")
-        para(y+131, explanation)
-    section(558, "Các lỗi còn lại trên tập test")
-    totals = []
-    for key, name in [("baseline", "PP-OCRv6 gốc"), ("proposed", "V2")]:
-        edits = [format(sum(int(r[key+"_"+k]) for r in rows), ",").replace(",", ".") for k in "sdi"]
-        totals.append([name, *edits, number(median(float(r[key+"_ar"]) for r in rows))])
-    table(574, ["Phương pháp", "Thay", "Xóa", "Chèn", "AR trung vị (%)"], totals,
-          [LEFT+10, 239, 323, 409, RIGHT-10], highlight=2)
-    para(666, "Các số đếm trên là phép sửa sau khi căn chỉnh toàn trang. Khi thứ tự thay đổi, số phép sửa "
-         "cũng thay đổi dù chữ nhận dạng giữ nguyên. Trên image_2828, cả hai bản đều trả chuỗi rỗng "
-         "cho 80 ký tự nhãn, nên trang này vẫn được tính với AR bằng 0%.")
-    para(722, "Xếp lại vùng giúp giải quyết lỗi thứ tự. Để khôi phục phần chữ bị bỏ sót hoặc nhận sai, "
-         "nhóm cần đánh giá riêng bộ phát hiện và bộ nhận dạng trên dữ liệu phát triển.")
-    txt(LEFT, 777, "Đối chiếu   /   03_predictions/*.jsonl    •    04_results/per_page.csv    •    Zhang et al. (2026), Bảng 1(a)",
-        9, "Body", MUTED)
+    for i, (page, title, comment) in enumerate(CASES):
+        example(139+183*i, page, title, comment, by_id[page], texts, labels)
+    heading(697, "Giới hạn của cách tiếp cận")
+    gains = [r["r2_vs_v2_pp"] for r in rows]
+    para(719, f"So với V2 trên test, R2 tăng ở {sum(d>0 for d in gains)} trang, bằng ở {gains.count(0)} "
+         f"trang và giảm ở {sum(d<0 for d in gains)} trang. Riêng image_2828 có 80 chữ trong nhãn "
+         "nhưng cả ba bản chép đều rỗng và nhận AR 0%. Sai thứ tự cũng có thể tạo ra nhiều "
+         "phép thay khi căn chỉnh. Do đó, không thể quy mọi phép thay cho lỗi nhận dạng chữ.")
     pdf.showPage()
 
 
@@ -204,22 +281,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     add_data_args(parser, select_split=False)
     parser.add_argument("--output", type=Path, default=PROJECT / "report.pdf")
-    parser.add_argument("--fonts", type=Path, default=Path(os.getenv("WINDIR", "C:/Windows")) / "Fonts")
+    parser.add_argument("--fonts", type=Path, default=Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts")
     args = parser.parse_args()
-    verify_run(verify_code())
+    check_export(CONFIGS.parent / "models/r2")
+    val, _ = evaluate(args.data_root, PROJECT, "val")
+    test, texts = evaluate(args.data_root, PROJECT, "test")
+    study = read_json(PROJECT / "04_results/validation/r2_analysis.json")
+    meta = read_json(PROJECT / "03_predictions/v33_r2.meta.json")
     for name, file in [("Body", "segoeui.ttf"), ("Bold", "segoeuib.ttf"), ("Han", "simhei.ttf")]:
         pdfmetrics.registerFont(TTFont(name, str(args.fonts / file)))
-    rows = read_csv("per_page.csv")
-    ids = [r["page_id"] for r in rows]
-    folder = PROJECT / "03_predictions"
-    predictions = {key: read_predictions(folder / file, ids) for key, file in PREDICTIONS.items()}
-    meta = json.loads((folder / "proposed_method.meta.json").read_text(encoding="utf-8"))
     pdf = Canvas(str(args.output), pagesize=A4, invariant=1)
-    pdf.setTitle("SN14 | Nhận diện chữ Hán trên M5HisDoc-R")
-    pdf.setAuthor("SN14")
-    test_page(rows, read_csv("comparison.csv"), meta)
-    validation_page()
-    examples_page(rows, args.data_root / "M5HisDoc_regular/label_textline", predictions)
+    pdf.setTitle("SN14 | Nhận diện văn bản tiếng Trung trên M5HisDoc-R")
+    pdf.setAuthor("Đỗ Quốc Thịnh, Đặng Nguyễn Thái Đạt, Cù Văn Nhựt")
+    pdf.setSubject("Giao thức B | So sánh PP-OCRv6 Medium gốc, V2 và V3.3 R2")
+    method_page()
+    setup_page(meta)
+    results_page(val, test, study)
+    errors_page(test["per_page.csv"], texts, args.data_root / "M5HisDoc_regular/label_textline")
     pdf.save()
 
 

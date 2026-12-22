@@ -1,0 +1,169 @@
+{
+  "selected": "R2",
+  "pages": 1000,
+  "training": {
+    "U": {
+      "samples": {
+        "samples": 43200,
+        "distinct": 43200,
+        "max_repeats": 1,
+        "eligible_lines": 8761,
+        "uniform_rare_lines": 4428,
+        "sampled_rare_lines": 4428,
+        "rare_classes_seen": 385,
+        "rare_occurrences": 5495,
+        "order_sha256": "f10fe3ea752fb45e4fed6ba0c91a78ec6c6d26eadfce23585da8c5f33c28e99d"
+      },
+      "steps": 2700,
+      "before": {
+        "new_chars": 495,
+        "new_predicted": 247,
+        "new_correct": 202,
+        "new_recall": 40.80808080808081,
+        "new_precision": 81.78137651821862,
+        "lines": 412,
+        "line_ar": 85.3168899249796
+      },
+      "after": {
+        "new_chars": 495,
+        "new_predicted": 274,
+        "new_correct": 227,
+        "new_recall": 45.85858585858586,
+        "new_precision": 82.84671532846716,
+        "lines": 412,
+        "line_ar": 85.87171990185567
+      }
+    },
+    "R": {
+      "samples": {
+        "samples": 43200,
+        "distinct": 39598,
+        "max_repeats": 3,
+        "eligible_lines": 8761,
+        "uniform_rare_lines": 4428,
+        "sampled_rare_lines": 10800,
+        "rare_classes_seen": 385,
+        "rare_occurrences": 13459,
+        "order_sha256": "f29c7a9c5b3de5fbd431cb74c86b249c0864fb8bd972a2beb5f40a27785f736d"
+      },
+      "steps": 2700,
+      "before": {
+        "new_chars": 495,
+        "new_predicted": 247,
+        "new_correct": 202,
+        "new_recall": 40.80808080808081,
+        "new_precision": 81.78137651821862,
+        "lines": 412,
+        "line_ar": 85.3168899249796
+      },
+      "after": {
+        "new_chars": 495,
+        "new_predicted": 391,
+        "new_correct": 306,
+        "new_recall": 61.81818181818182,
+        "new_precision": 78.26086956521739,
+        "lines": 412,
+        "line_ar": 87.58543221485124
+      }
+    }
+  },
+  "val_ar": {
+    "native": 7.0075896820427666,
+    "v2": 71.36436619176628,
+    "b2_raw": 78.41437504946916,
+    "b2": 79.06731645691791,
+    "v33_raw": 79.08040269832561,
+    "v33": 79.66157802717245
+  },
+  "paired_val": {
+    "native": {
+      "n": 1000,
+      "delta_pp": 72.65398834512968,
+      "median_pp": 78.66666666666666,
+      "better": 998,
+      "equal": 0,
+      "worse": 2,
+      "ci95_pp": [
+        71.47034965004494,
+        73.81179104752358
+      ]
+    },
+    "v2": {
+      "n": 1000,
+      "delta_pp": 8.297211835406165,
+      "median_pp": 4.067080618892511,
+      "better": 943,
+      "equal": 15,
+      "worse": 42,
+      "ci95_pp": [
+        7.661350641222155,
+        8.949773259344914
+      ]
+    },
+    "b2_raw": {
+      "n": 1000,
+      "delta_pp": 1.2472029777032831,
+      "median_pp": 0.7641492173601634,
+      "better": 739,
+      "equal": 80,
+      "worse": 181,
+      "ci95_pp": [
+        1.0893259875130106,
+        1.4460042050131943
+      ]
+    },
+    "b2": {
+      "n": 1000,
+      "delta_pp": 0.5942615702545352,
+      "median_pp": 0.36297760210803887,
+      "better": 613,
+      "equal": 112,
+      "worse": 275,
+      "ci95_pp": [
+        0.5121979770113032,
+        0.6763005062444027
+      ]
+    },
+    "v33_raw": {
+      "n": 1000,
+      "delta_pp": 0.581175328846826,
+      "median_pp": 0.15278847725097222,
+      "better": 567,
+      "equal": 409,
+      "worse": 24,
+      "ci95_pp": [
+        0.453738549152562,
+        0.764228831860132
+      ]
+    }
+  },
+  "paired_dev_r2_vs_u2": {
+    "n": 800,
+    "delta_pp": 0.1465294854726389,
+    "median_pp": 0.0,
+    "better": 393,
+    "equal": 110,
+    "worse": 297,
+    "ci95_pp": [
+      0.08946437882560773,
+      0.20404995080049496
+    ]
+  },
+  "subgroups": {
+    "rare_present": {
+      "n": 929,
+      "b2": 78.58333003713119,
+      "r2": 79.23193282769968
+    },
+    "rare_absent": {
+      "n": 71,
+      "b2": 85.4000401749723,
+      "r2": 85.28327366534418
+    },
+    "low": {
+      "n": 150,
+      "b2": 73.87743187879248,
+      "r2": 73.9136081904275
+    }
+  }
+}
