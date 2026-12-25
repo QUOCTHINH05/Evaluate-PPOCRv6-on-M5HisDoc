@@ -1,0 +1,30 @@
+m5hisdoc_root: data/M5HisDoc
+class_R: M5HisDoc_regular
+class_H: M5HisDoc_hard
+split_files:
+  train: split_train.txt
+  val: split_val.txt
+  test: split_test.txt
+crops_dir: 01_data/crops
+crops_quad_dir: 01_data/crops_quad
+crop_mode: quad
+manifest_dir: 01_data
+label_format: auto
+normalize:
+  strip_whitespace: true
+  strip_newlines: true
+baseline:
+  use_gpu: false
+  text_recognition_model_name: null
+  rec_model_dir: null
+  preprocess: none
+  rotate: auto
+proposed:
+  use_gpu: false
+  text_recognition_model_name: null
+  rec_model_dir: 02_code/models/ft_ctc_final
+  preprocess: none
+  rotate: auto
+published:
+  ma_et_al_H: 90.83
+  ma_et_al_R: 92.1

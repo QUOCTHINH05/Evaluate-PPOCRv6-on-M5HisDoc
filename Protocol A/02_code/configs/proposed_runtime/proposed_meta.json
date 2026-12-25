@@ -1,0 +1,20 @@
+{
+  "strategy": "rectified_crops_finetuned_ppocrv6_ctc_pass",
+  "description": "Perspective-warp each label polygon to a straight rectangle (01_data/crops_quad), then a PP-OCRv6_medium_rec checkpoint fine-tuned on the full official train split quad crops (202736 lines). Training stages: 19k-line sample 3 epochs lr 1e-4, full-data pass lr 5e-5, full-data pass 2 lr 3e-5, CTC-only pass (NRTR loss weight 0) lr 3e-5. GPU training in a separate Paddle 3.3 cu129 venv; exported inference model included at 02_code/models/ft_ctc_final and runs on the stock CPU inference stack.",
+  "rec_model_dir": "02_code/models/ft_ctc_final",
+  "preprocess": "none",
+  "rotate": "auto",
+  "full_test_AR_H": 86.12,
+  "full_test_AR_R": 87.04,
+  "baseline_bbox_full_test_AR_H": 63.34,
+  "baseline_bbox_full_test_AR_R": 79.48,
+  "published_Ma_et_al_H": 90.83,
+  "published_Ma_et_al_R": 92.1,
+  "expanded_val_stock_AR_H": 79.72,
+  "expanded_val_stock_AR_R": 81.45,
+  "expanded_val_ft_AR_H": 86.78,
+  "expanded_val_ft_AR_R": 87.03,
+  "full_test_pass2_checkpoint_AR_H": 85.76,
+  "full_test_pass2_checkpoint_AR_R": 86.63,
+  "note": "Full official test (1000 pages, 102350 lines): baseline bounding-box crops 63.34/79.48, proposed 86.12/87.04. See report.pdf Sections 3 and 4.3."
+}

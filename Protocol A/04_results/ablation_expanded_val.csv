@@ -1,0 +1,10 @@
+variant,preprocess,rotate,padding,scale,rotate_margin,AR_H,AR_R,mean_HR,overrides
+baseline,none,auto,0,1.0,0.0,79.7231,81.4490,80.5861,stock (none/auto)
+ens_none_soft_sharp,none+contrast_soft+contrast_sharp,auto,0,1.0,0.0,80.1015,81.4675,80.7845,preprocess=none+contrast_soft+contrast_sharp
+charmap_from_train,none + char_map (train-derived),auto,0,1.0,0.0,79.7047,81.4582,80.5815,"char map built from 50-page train sample, applied to baseline preds"
+soft_auto,contrast_soft,auto,0,1.0,0.0,79.8708,81.2644,80.5676,preprocess=contrast_soft
+contrast_auto,contrast,auto,0,1.0,0.0,79.6862,81.3567,80.5215,preprocess=contrast
+none_best_m01,none,best,0,1.0,0.1,79.5662,81.2644,80.4153,rotate=best;rotate_margin=0.1
+none_best_m0,none,best,0,1.0,0.0,79.5201,81.0521,80.2861,rotate=best;rotate_margin=0.0
+contrast_best_cur,contrast,best,0,1.0,0.0,79.4647,81.0614,80.2630,preprocess=contrast;rotate=best;rotate_margin=0.0
+none_pad8,none,auto,8,1.0,0.0,78.3203,79.7785,79.0494,padding=8
