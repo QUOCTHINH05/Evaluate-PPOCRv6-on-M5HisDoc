@@ -81,7 +81,7 @@ Most of the H gain over the bounding-box baseline comes from rectification, whic
 
 Bounding-box cropping fails on slanted H lines in two ways.
 
-1. **Neighbour-column contamination.** Example (validation, H `image_1000` line 1): the bounding box is 286×997 px and contains three columns of text, while the Regular version of the same line is 61×1013 px. The baseline predicts an empty string. After rectification the crop is 53×1012 px with a single straight column, and the recognizer reads the line correctly. Crops below are rotated 90° for display.
+1. **Neighbour-column contamination.** Example (validation, H `image_1000` line 1): the bounding box is 286×997 px and contains five columns of text, while the Regular version of the same line is 61×1013 px. The baseline predicts an empty string. After rectification the crop is 53×1012 px with a single straight column, and the recognizer reads the line correctly. Crops below are rotated 90° for display.
 
 ![H image_1000 line 1: bounding-box crop vs rectified crop vs Regular bounding-box crop](01_data/figures/ex_image1000_line1_compare.png)
 
